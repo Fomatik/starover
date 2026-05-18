@@ -1,0 +1,16 @@
+vti_encoding:SR|utf8-nl
+vti_timelastmodified:TR|25 Dec 2014 00:11:08 -0000
+vti_extenderversion:SR|6.0.2.6551
+vti_author:SR|VANYA\\Иван
+vti_modifiedby:SR|VANYA\\Иван
+vti_timecreated:TR|25 Dec 2014 00:11:08 -0000
+vti_cacheddtm:TX|25 Dec 2014 00:11:08 -0000
+vti_filesize:IR|959
+vti_cachedlinkinfo:VX|S|images_menu/mystrS.gif S|images_menu/mysearS.gif H|Announce/announcement.php S|images_menu/mya.gif H|http://starover.3nx.ru S|images_menu/forum.gif
+vti_cachedsvcrellinks:VX|FSUS|star/domains/starover-pomorec.by/public_html/poisk/images_menu/mystrS.gif FSUS|star/domains/starover-pomorec.by/public_html/poisk/images_menu/mysearS.gif FHUS|star/domains/starover-pomorec.by/public_html/poisk/Announce/announcement.php FSUS|star/domains/starover-pomorec.by/public_html/poisk/images_menu/mya.gif NHHS|http://starover.3nx.ru FSUS|star/domains/starover-pomorec.by/public_html/poisk/images_menu/forum.gif
+vti_cachedneedsrewrite:BR|false
+vti_cachedhasbots:BR|false
+vti_cachedhastheme:BR|false
+vti_cachedhasborder:BR|false
+vti_charset:SR|windows-1251
+vti_backlinkinfo:VX|
