@@ -1,6 +1,9 @@
 backend:
-  name: git
+  name: github
+  repo: starover-pomorec/site-astro
   branch: main
+  # Для Gitea/Forgejo (например, self-hosted на VPS) замените name на gitea или forgejo
+  # и укажите base_url: https://git.starover-pomorec.by
 
 # Для локального редактирования без Git используйте Sveltia CMS (File System Access API
 # в браузерах на базе Chromium или `npx @sveltia/cms-server`)
