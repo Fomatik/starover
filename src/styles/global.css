@@ -497,3 +497,175 @@ h4 {
   border-radius: var(--radius-sm);
   text-decoration: none;
 }
+
+/* --- Тема Bethel (Chapel + Chrome Editorial) --- */
+html[data-theme='bethel'] h1,
+html[data-theme='bethel'] h2,
+html[data-theme='bethel'] h3,
+html[data-theme='bethel'] h4 {
+  font-weight: 400;
+  letter-spacing: -0.018em;
+}
+
+html[data-theme='bethel'] .topbar {
+  border-bottom-color: #35455c;
+}
+
+html[data-theme='bethel'] .theme-btn[aria-pressed='true'] {
+  background: #9db2d4;
+  border-color: #9db2d4;
+  color: #16202c;
+}
+
+html[data-theme='bethel'] .header-banner {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+  gap: 0.65rem;
+  padding-block: 1.65rem 1.35rem;
+}
+
+html[data-theme='bethel'] .header-logo {
+  width: 56px;
+  height: 56px;
+}
+
+html[data-theme='bethel'] .header-brand {
+  align-items: center;
+}
+
+html[data-theme='bethel'] .header-title {
+  font-weight: 400;
+  font-size: clamp(1.35rem, 0.9rem + 1.6vw, 2rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+html[data-theme='bethel'] .header-subtitle {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+}
+
+html[data-theme='bethel'] .site-nav-wrap {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+}
+
+@media (min-width: 769px) {
+  html[data-theme='bethel'] .site-nav {
+    justify-content: center;
+    gap: clamp(0.5rem, 2vw, 1.75rem);
+  }
+}
+
+html[data-theme='bethel'] .site-nav a {
+  padding: 0.78rem 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+  border-bottom: 1px solid transparent;
+}
+
+html[data-theme='bethel'] .site-nav a:hover {
+  color: var(--text-primary);
+  background-color: transparent;
+}
+
+html[data-theme='bethel'] .site-nav a[aria-current='page'] {
+  color: var(--text-primary);
+  border-bottom-color: var(--text-primary);
+  background-color: transparent;
+}
+
+html[data-theme='bethel'] .site-main {
+  padding-block: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+html[data-theme='bethel'] .surface-card {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--border-color);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html[data-theme='bethel'] .prose h1 {
+  font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+  line-height: 1.1;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+html[data-theme='bethel'] .prose h2 {
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  color: var(--text-primary);
+  margin-top: 2rem;
+}
+
+html[data-theme='bethel'] .section-grid {
+  gap: 1.25rem;
+}
+
+html[data-theme='bethel'] .section-tile {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--accent-primary);
+  border-radius: 0;
+  padding: 1.25rem 1.35rem;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+html[data-theme='bethel'] .section-tile:hover {
+  background-color: #f0ede6;
+  border-color: var(--border-ornament);
+  border-top-color: var(--accent-primary);
+  transform: none;
+}
+
+html[data-theme='bethel'] .section-tile-title {
+  font-weight: 400;
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+
+html[data-theme='bethel'] .month-pill {
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+}
+
+html[data-theme='bethel'] .site-footer {
+  border-top: 1px solid #35455c;
+  padding-block: clamp(2.5rem, 5vw, 3.75rem) 2rem;
+}
+
+html[data-theme='bethel'] .site-footer h2,
+html[data-theme='bethel'] .site-footer h3 {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #a6b4c6;
+}
+
+html[data-theme='bethel'] .site-footer a {
+  color: #e8edf4;
+  text-decoration: none;
+}
+
+html[data-theme='bethel'] .site-footer a:hover {
+  color: #9db2d4;
+  text-decoration: underline;
+}
+
+html[data-theme='bethel'] .footer-bottom {
+  border-top-color: #35455c;
+  color: #a6b4c6;
+  opacity: 1;
+  font-size: 0.8rem;
+}

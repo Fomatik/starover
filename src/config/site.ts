@@ -1,4 +1,4 @@
-export type ThemeId = 'classic' | 'modern-strict' | 'editorial';
+export type ThemeId = 'classic' | 'modern-strict' | 'editorial' | 'bethel';
 
 export interface NavItem {
   label: string;
@@ -13,15 +13,16 @@ export const SITE_CONFIG = {
   url: 'https://starover-pomorec.by',
   locale: 'ru-RU',
 
-  /** Тема оформления по умолчанию: 'classic' | 'modern-strict' | 'editorial' */
+  /** Тема оформления по умолчанию: 'classic' | 'modern-strict' | 'editorial' | 'bethel' */
   defaultTheme: 'classic' as ThemeId,
-  /** Показывать переключатель 3 тем в шапке для сравнения макетов */
+  /** Показывать переключатель тем в шапке для сравнения макетов */
   enableThemeSwitcher: true,
 
   themes: [
     { id: 'classic' as ThemeId, label: 'Классический канон' },
     { id: 'modern-strict' as ThemeId, label: 'Строгий современный' },
     { id: 'editorial' as ThemeId, label: 'Журнально-исторический' },
+    { id: 'bethel' as ThemeId, label: 'Bethel (тест)' },
   ],
 
   header: {

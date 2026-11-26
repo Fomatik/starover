@@ -27,9 +27,17 @@ const umami = SITE_CONFIG.analytics.umami;
     <!-- Инициализация выбранной темы до первой отрисовки -->
     <script is:inline define:vars={{ defaultTheme }}>
       (function () {
+        var valid = ['classic', 'modern-strict', 'editorial', 'bethel'];
         try {
+          var params = new URLSearchParams(window.location.search);
+          var urlTheme = params.get('theme');
+          if (urlTheme && valid.indexOf(urlTheme) !== -1) {
+            document.documentElement.setAttribute('data-theme', urlTheme);
+            localStorage.setItem('starover-theme', urlTheme);
+            return;
+          }
           var saved = localStorage.getItem('starover-theme');
-          if (saved === 'classic' || saved === 'modern-strict' || saved === 'editorial') {
+          if (saved && valid.indexOf(saved) !== -1) {
             document.documentElement.setAttribute('data-theme', saved);
           } else {
             document.documentElement.setAttribute('data-theme', defaultTheme);

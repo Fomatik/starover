@@ -1,13 +1,18 @@
 ---
-title: "Благовещение Пресвятой Богородицы — Праздничный выпуск"
-section: "prazdniki"
+title: Благовещение Пресвятой Богородицы — Праздничный выпуск
+description: ''
+section: prazdniki
+subsection: ''
+navTitle: ''
 order: 4
+heroImage: ''
 audio:
-  src: "/media/audio/28s.mp3"
-  title: "Праздничное песнопение"
+  src: /media/audio/28s.mp3
+  title: Праздничное песнопение
 churchSlavonic: false
 legacyUrls:
-  - "/default blagoveshenie.html"
+  - /default blagoveshenie.html
+draft: false
 ---
 
 <div>
@@ -49,13 +54,7 @@ legacyUrls:
 <tr>
 <td rowspan="2">
 
-<p>«В человеке находятся два образа: один, как 
-
-	образ подлинной монеты, начертанный от Бога, другой поддельный, сделанный дьяволом. Это не два человеческих естества, 
-
-	но единый человек, который может быть Божиим, а может принадлежать дьяволу.»
-
-
+<p>«В человеке находятся два образа: один, как образ подлинной монеты, начертанный от Бога, другой поддельный, сделанный дьяволом. Это не два человеческих естества, но единый человек, который может быть Божиим, а может принадлежать дьяволу.»
 
  </p>
 <p><em>Книга «Зерцало таинств и конца всемирного», глава 78.</em></p>
@@ -103,14 +102,12 @@ legacyUrls:
 		 </h4>
 <h4>
 
-		-  7 апреля -</h4>
+        -  7 апреля -</h4>
 
 <p>
 <a href="/media/glavsicons/blagoveschenie-3.jpg">
 <img alt="" loading="lazy" src="/media/glavsicons/blagoveschenie-3.jpg"/></a></p>
 <p>
-
-		 
 
 		<img alt="" loading="lazy" src="/media/glavsicons/p.gif"/>раздник Благовещения 
 
@@ -178,7 +175,7 @@ legacyUrls:
 <td>
 <h4>-  Просмотрено страниц        
 
-	-  Сайт посетило за</h4>
+    -  Сайт посетило за</h4>
 
 </td>
 </tr></table></div>
@@ -313,8 +310,6 @@ legacyUrls:
 			<a href="http://www.portal-credo.ru/" rel="external">
 <img alt="Портал CReDO.ru" loading="lazy" src="/media/images/credo.gif" title="Портал CReDO.ru"/></a></span></td>
 <td><div>
-
-			    
 
 			<a href="http://www.staropomor.ru"><img alt="Древлеправославная кафолическая церковь - Старопоморы-федосеевцы" loading="lazy" src="http://www.staropomor.ru/images/banner.gif"/></a></div></td>
 <td></td>

@@ -102,3 +102,36 @@ html[data-theme='editorial'] {
   --line-height-body: 1.8;
   --header-border-bottom: 3px double var(--accent-gold);
 }
+
+html[data-theme='bethel'] {
+  /* Вариант Г: Bethel (Chapel / Editorial) — прохладная известковая бумага, сланцевый синий и тонкие линейки */
+  --bg-page: #f6f8f8;
+  --bg-surface: #fbfcfc;
+  --bg-surface-alt: #e7ecec;
+  --bg-header-bar: #1d2a3f;
+  --bg-footer: #1d2a3f;
+
+  --text-primary: #1a1f21;
+  --text-secondary: #525a5c;
+  --text-on-dark: #e8edf4;
+  --text-muted: #525a5c;
+
+  --accent-primary: #33456e;
+  --accent-primary-hover: #1d2a3f;
+  --accent-gold: #9db2d4;
+  --border-color: #d5dcdc;
+  --border-ornament: #2b3234;
+
+  --font-display: 'Newsreader', Georgia, 'PT Serif', 'Times New Roman', serif;
+  --font-body: 'Libre Franklin', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-ui: 'Libre Franklin', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-slavonic: 'Church Slavonic', 'Newsreader', Georgia, serif;
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --shadow-card: none;
+  --container-width: 74rem;
+  --prose-width: 46rem;
+  --line-height-body: 1.68;
+  --header-border-bottom: 1px solid var(--border-color);
+}
