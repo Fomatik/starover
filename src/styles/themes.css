@@ -1,0 +1,104 @@
+/*
+ * Три переключаемые темы оформления через [data-theme="..."] на <html>.
+ * По умолчанию используется Вариант А: classic («Классический канон»).
+ */
+
+:root,
+html[data-theme='classic'] {
+  /* Вариант А: Классический канон — пергамент, киноварь, золото */
+  --bg-page: #f5efe2;
+  --bg-surface: #fdfaf2;
+  --bg-surface-alt: #efe5d0;
+  --bg-header-bar: #3d1814;
+  --bg-footer: #2c1410;
+
+  --text-primary: #261b14;
+  --text-secondary: #5c493b;
+  --text-on-dark: #f7efe0;
+  --text-muted: #7a6555;
+
+  --accent-primary: #7d1d1d;
+  --accent-primary-hover: #5e1313;
+  --accent-gold: #b0893b;
+  --border-color: #d6c5a7;
+  --border-ornament: #b0893b;
+
+  --font-display: 'Starover Display', 'Starover Serif', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-body: 'Starover Serif', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Starover Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-slavonic: 'Church Slavonic', 'Starover Serif', Georgia, serif;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --shadow-card: 0 2px 10px rgba(44, 20, 16, 0.08);
+  --container-width: 1100px;
+  --prose-width: 72ch;
+  --line-height-body: 1.7;
+  --header-border-bottom: 3px solid var(--accent-gold);
+}
+
+html[data-theme='modern-strict'] {
+  /* Вариант Б: Строгий современный — светлый фон, графит, сланцевый синий */
+  --bg-page: #f4f6f8;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #e9eef3;
+  --bg-header-bar: #162436;
+  --bg-footer: #111b29;
+
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-on-dark: #f8fafc;
+  --text-muted: #6b7280;
+
+  --accent-primary: #1e4268;
+  --accent-primary-hover: #132c47;
+  --accent-gold: #8c6730;
+  --border-color: #d1d9e2;
+  --border-ornament: #cbd5e1;
+
+  --font-display: 'Starover Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Starover Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-ui: 'Starover Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-slavonic: 'Church Slavonic', Georgia, serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-card: 0 1px 4px rgba(17, 24, 39, 0.07);
+  --container-width: 1140px;
+  --prose-width: 70ch;
+  --line-height-body: 1.65;
+  --header-border-bottom: 2px solid var(--accent-primary);
+}
+
+html[data-theme='editorial'] {
+  /* Вариант В: Журнально-исторический — кремовая бумага, хвойно-синий и терракота */
+  --bg-page: #f4f1ea;
+  --bg-surface: #fcfbf7;
+  --bg-surface-alt: #eae4d7;
+  --bg-header-bar: #1d353b;
+  --bg-footer: #15272b;
+
+  --text-primary: #1f2421;
+  --text-secondary: #4c5652;
+  --text-on-dark: #f5f2eb;
+  --text-muted: #6e7773;
+
+  --accent-primary: #8c3824;
+  --accent-primary-hover: #692718;
+  --accent-gold: #2f616e;
+  --border-color: #d8d0c0;
+  --border-ornament: #2f616e;
+
+  --font-display: 'Starover Serif', Georgia, 'Times New Roman', serif;
+  --font-body: 'Starover Serif', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Starover Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-slavonic: 'Church Slavonic', 'Starover Serif', Georgia, serif;
+
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --shadow-card: 0 3px 14px rgba(29, 53, 59, 0.07);
+  --container-width: 1080px;
+  --prose-width: 66ch;
+  --line-height-body: 1.8;
+  --header-border-bottom: 3px double var(--accent-gold);
+}

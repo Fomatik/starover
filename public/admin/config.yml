@@ -1,0 +1,162 @@
+backend:
+  name: git
+  branch: main
+
+# Для локального редактирования без Git используйте Sveltia CMS (File System Access API
+# в браузерах на базе Chromium или `npx @sveltia/cms-server`)
+local_backend: true
+
+locale: ru
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: pages
+    label: Основные разделы и праздники
+    label_singular: Страница
+    folder: src/content/pages
+    create: true
+    nested:
+      depth: 4
+    slug: '{{slug}}'
+    fields:
+      - { label: Заголовок, name: title, widget: string }
+      - { label: Краткое описание (SEO), name: description, widget: text, required: false }
+      - label: Раздел
+        name: section
+        widget: select
+        options:
+          - { label: Главная, value: glavnaya }
+          - { label: Праздничные выпуски, value: prazdniki }
+          - { label: История, value: istorija }
+          - { label: Беларусь, value: belarus }
+          - { label: Современность, value: sovremennost }
+          - { label: Контакты, value: kontakty }
+          - { label: Полезные ссылки, value: ssylki }
+      - { label: Подраздел, name: subsection, widget: string, required: false }
+      - { label: Короткое название в меню, name: navTitle, widget: string, required: false }
+      - { label: Порядок сортировки, name: order, widget: number, value_type: int, required: false }
+      - { label: Иллюстрация/икона, name: heroImage, widget: image, required: false }
+      - label: Аудиосопровождение (HTML5)
+        name: audio
+        widget: object
+        required: false
+        fields:
+          - { label: Аудиофайл (.mp3), name: src, widget: file, required: false }
+          - { label: Название песнопения, name: title, widget: string, required: false }
+      - { label: Есть вставки на ЦСЯ, name: churchSlavonic, widget: boolean, default: false }
+      - { label: Старые URL (для 301-редиректов), name: legacyUrls, widget: list, required: false }
+      - { label: Черновик, name: draft, widget: boolean, default: false }
+      - { label: Текст страницы, name: body, widget: markdown }
+
+  - name: vesti
+    label: Вести и объявления
+    label_singular: Новость
+    folder: src/content/vesti
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    fields:
+      - { label: Заголовок, name: title, widget: string }
+      - { label: Дата публикации, name: date, widget: datetime }
+      - { label: Краткий анонс, name: summary, widget: text, required: false }
+      - { label: Обложка, name: coverImage, widget: image, required: false }
+      - label: Вложения (PDF / DOCX)
+        name: attachments
+        widget: list
+        required: false
+        fields:
+          - { label: Подпись, name: label, widget: string }
+          - { label: Файл, name: url, widget: file }
+          - { label: Формат, name: format, widget: string, required: false }
+      - { label: Старые URL, name: legacyUrls, widget: list, required: false }
+      - { label: Черновик, name: draft, widget: boolean, default: false }
+      - { label: Текст, name: body, widget: markdown }
+
+  - name: usopshie
+    label: Вечная память усопшим
+    label_singular: Запись об усопшем
+    folder: src/content/usopshie
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { label: Имя / заголовок, name: title, widget: string }
+      - { label: Годы жизни, name: years, widget: string, required: false }
+      - { label: Служение / сан, name: role, widget: string, required: false }
+      - { label: Порядок, name: order, widget: number, value_type: int, required: false }
+      - { label: Портрет, name: portrait, widget: image, required: false }
+      - { label: Старые URL, name: legacyUrls, widget: list, required: false }
+      - { label: Черновик, name: draft, widget: boolean, default: false }
+      - { label: Биография / память, name: body, widget: markdown }
+
+  - name: ikons
+    label: Иконопись и ремёсла
+    label_singular: Материал
+    folder: src/content/ikons
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { label: Заголовок, name: title, widget: string }
+      - label: Категория
+        name: category
+        widget: select
+        options:
+          - { label: Современная иконопись, value: ikonopis }
+          - { label: Старинная икона, value: starinnaya-ikona }
+          - { label: Медное литьё, value: lityo }
+          - { label: Резьба по дереву, value: rezba }
+          - { label: Вышивка, value: vyshivka }
+          - { label: Лубок, value: lubok }
+      - { label: Краткое описание, name: description, widget: text, required: false }
+      - { label: Порядок, name: order, widget: number, value_type: int, required: false }
+      - label: Галерея изображений
+        name: gallery
+        widget: list
+        required: false
+        fields:
+          - { label: Изображение, name: src, widget: image }
+          - { label: Описание (alt), name: alt, widget: string }
+          - { label: Подпись, name: caption, widget: string, required: false }
+      - { label: Старые URL, name: legacyUrls, widget: list, required: false }
+      - { label: Черновик, name: draft, widget: boolean, default: false }
+      - { label: Текст, name: body, widget: markdown }
+
+  - name: kalendar
+    label: Месяцеслов (12 месяцев)
+    label_singular: Месяц
+    folder: src/content/kalendar
+    create: false
+    slug: '{{monthSlug}}'
+    fields:
+      - { label: Название месяца, name: title, widget: string }
+      - { label: Номер месяца (1–12), name: monthNumber, widget: number, value_type: int, min: 1, max: 12 }
+      - label: Слаг месяца
+        name: monthSlug
+        widget: select
+        options: [janv, fev, mart, apr, maj, ijun, ijul, aug, sent, okt, noj, dek]
+      - { label: Краткое описание, name: summary, widget: text, required: false }
+      - { label: Старые URL, name: legacyUrls, widget: list, required: false }
+      - { label: Содержание месяцеслова, name: body, widget: markdown }
+
+  - name: video
+    label: Видео и аудио
+    label_singular: Медиаматериал
+    folder: src/content/video
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { label: Название, name: title, widget: string }
+      - label: Тип материала
+        name: mediaType
+        widget: select
+        options:
+          - { label: Видео, value: video }
+          - { label: Аудио, value: audio }
+      - { label: Описание, name: description, widget: text, required: false }
+      - { label: URL видео (.mp4 или ссылка), name: videoUrl, widget: string, required: false }
+      - { label: URL аудио (.mp3), name: audioUrl, widget: string, required: false }
+      - { label: Постер/обложка, name: poster, widget: image, required: false }
+      - { label: Порядок, name: order, widget: number, value_type: int, required: false }
+      - { label: Старые URL, name: legacyUrls, widget: list, required: false }
+      - { label: Черновик, name: draft, widget: boolean, default: false }
+      - { label: Описание/комментарий, name: body, widget: markdown }

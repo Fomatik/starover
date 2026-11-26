@@ -1,0 +1,35 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../config/site';
+
+const entry = await getEntry('pages', 'kontakty');
+const { Content } = entry ? await render(entry) : { Content: null };
+---
+
+<BaseLayout title="Контакты">
+  <article class="surface-card prose">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">Главная</a> <span>/</span> <span>Контакты</span>
+    </nav>
+    <h1>{entry?.data.title ?? 'Контакты общины'}</h1>
+
+    <div class="media-player-box">
+      <p><strong>{SITE_CONFIG.contacts.organization}</strong></p>
+      <ul>
+        {
+          SITE_CONFIG.contacts.phones.map((p) => (
+            <li>
+              {p.label}: <a href={p.href}>{p.value}</a>
+            </li>
+          ))
+        }
+        <li>
+          E-mail: <a href={`mailto:${SITE_CONFIG.contacts.email}`}>{SITE_CONFIG.contacts.email}</a>
+        </li>
+      </ul>
+    </div>
+
+    {Content && <Content />}
+  </article>
+</BaseLayout>

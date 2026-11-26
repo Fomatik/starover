@@ -1,0 +1,86 @@
+/*
+ * Локальное подключение шрифтов (self-hosted, без внешних CDN).
+ *
+ * ИНСТРУКЦИЯ ПО ЗАМЕНЕ ШРИФТОВ:
+ * 1. Поместите .woff2-файлы в каталог `public/fonts/`.
+ * 2. Раскомментируйте нужные блоки @font-face ниже или замените пути `url(...)`.
+ * 3. Пока оригинальные файлы не добавлены, сайт использует надёжный локальный fallback-стек
+ *    (Georgia / Palatino / Times New Roman / system-ui), определённый в `themes.css`.
+ *
+ * Рекомендуемые свободные кириллические/церковнославянские шрифты:
+ * - Основной книжный текст: PT Serif / Noto Serif / Literata (.woff2)
+ * - Интерфейс (для темы modern-strict): PT Sans / Inter (.woff2)
+ * - Церковнославянский Unicode (замена UCS-шрифтов Tushka, Hirmos Caps, Grebnev,
+ *   Slavjanic, StaroUspenskaya): Ponomar Unicode / Monomakh Unicode (.woff2)
+ */
+
+/* --- СЛОТ 1: Основной книжный шрифт (Regular / Bold / Italic) ---
+@font-face {
+  font-family: 'Starover Serif';
+  src: url('/fonts/pt-serif-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Starover Serif';
+  src: url('/fonts/pt-serif-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Starover Serif';
+  src: url('/fonts/pt-serif-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+*/
+
+/* --- СЛОТ 2: Интерфейсный гротеск (для меню и темы modern-strict) ---
+@font-face {
+  font-family: 'Starover Sans';
+  src: url('/fonts/inter-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Starover Sans';
+  src: url('/fonts/inter-semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+/* --- СЛОТ 3: Церковнославянский Unicode (Ponomar / Monomakh) ---
+@font-face {
+  font-family: 'Church Slavonic';
+  src: url('/fonts/ponomar-unicode.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+/* --- СЛОТ 4: Исторические декоративные шрифты владельца (опционально) ---
+   Конвертируйте .ttf -> .woff2 (например, через woff2_compress) и положите в public/fonts/:
+   - tushka.woff2              (ранее: Tushka)
+   - hirmos-caps.woff2         (ранее: Hirmos Caps ieUcs)
+   - grebnev.woff2             (ранее: Grebnev UCS)
+   - slavjanic.woff2           (ранее: Slavjanic)
+   - starouspenskaya-caps.woff2 (ранее: StaroUspenskaya Caps Ucs)
+
+@font-face {
+  font-family: 'Starover Display';
+  src: url('/fonts/starouspenskaya-caps.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+*/

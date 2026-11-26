@@ -1,0 +1,34 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const indexEntry = await getEntry('pages', 'istorija');
+const { Content } = indexEntry ? await render(indexEntry) : { Content: null };
+
+const subPages = (await getCollection('pages', ({ id, data }) => data.section === 'istorija' && id !== 'istorija' && !data.draft))
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+---
+
+<BaseLayout title="История">
+  <article class="surface-card prose">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">Главная</a> <span>/</span> <span>История</span>
+    </nav>
+    <h1>{indexEntry?.data.title ?? 'История Борисовской старообрядческой общины'}</h1>
+    {Content && <Content />}
+
+    <h2>Материалы раздела</h2>
+    <div class="section-grid">
+      {
+        subPages.map((item) => {
+          const slug = item.id.replace(/^istorija\//, '');
+          return (
+            <a href={`/istorija/${slug}/`} class="section-tile">
+              <span class="section-tile-title">{item.data.title}</span>
+            </a>
+          );
+        })
+      }
+    </div>
+  </article>
+</BaseLayout>

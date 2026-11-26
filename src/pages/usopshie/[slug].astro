@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('usopshie', ({ data }) => !data.draft);
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={entry.data.title}>
+  <article class="surface-card prose">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">Главная</a> <span>/</span>
+      <a href="/usopshie/">Вечная память усопшим</a> <span>/</span>
+      <span>{entry.data.title}</span>
+    </nav>
+    <h1>{entry.data.title}</h1>
+    <Content />
+  </article>
+</BaseLayout>

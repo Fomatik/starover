@@ -1,0 +1,17 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const entry = await getEntry('pages', 'ssylki');
+const { Content } = entry ? await render(entry) : { Content: null };
+---
+
+<BaseLayout title="Полезные ссылки">
+  <article class="surface-card prose">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">Главная</a> <span>/</span> <span>Полезные ссылки</span>
+    </nav>
+    <h1>{entry?.data.title ?? 'Полезные старообрядческие ссылки'}</h1>
+    {Content && <Content />}
+  </article>
+</BaseLayout>

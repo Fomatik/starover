@@ -1,0 +1,51 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const entry = await getEntry('pages', 'glavnaya');
+const { Content } = entry ? await render(entry) : { Content: null };
+
+const quickSections = [
+  { title: 'История общины', href: '/istorija/', desc: 'Духовные наставники, исторические очерки и архивные фото' },
+  { title: 'Староверие в Беларуси', href: '/belarus/', desc: 'Храмы, памятные даты и история общин Беларуси' },
+  { title: 'Современность', href: '/sovremennost/', desc: 'Борисов, Бобруйск, Минск, Полоцк и международные связи' },
+  { title: 'Иконопись и ремёсла', href: '/ikony/', desc: 'Иконопись, медное литьё, резьба по дереву, вышивка, лубок' },
+  { title: 'Месяцеслов', href: '/kalendar/', desc: 'Старообрядческий календарь на 12 месяцев' },
+  { title: 'Вести', href: '/vesti/', desc: 'Выпуски газеты «Вестник» (PDF / DjVu) и объявления' },
+  { title: 'Вечная память усопшим', href: '/usopshie/', desc: 'Памятные страницы о наставниках и прихожанах' },
+  { title: 'Праздничные выпуски', href: '/prazdniki/', desc: 'Пасха, Рожество, Покров, Благовещение и другие праздники' },
+  { title: 'Видео и фильмы', href: '/video/', desc: 'Документальное кино о старообрядцах Поморского согласия' },
+];
+---
+
+<BaseLayout title="Главная">
+  <article class="surface-card prose">
+    <h1>{entry?.data.title ?? SITE_CONFIG.title}</h1>
+
+    {
+      entry?.data.audio?.src && (
+        <div class="media-player-box">
+          <strong>{entry.data.audio.title ?? 'Праздничное песнопение'}</strong>
+          <audio controls src={entry.data.audio.src} preload="none" />
+        </div>
+      )
+    }
+
+    {Content && <Content />}
+  </article>
+
+  <section class="surface-card" style="margin-top: 1.5rem;">
+    <h2>Разделы сайта</h2>
+    <div class="section-grid">
+      {
+        quickSections.map((sec) => (
+          <a href={sec.href} class="section-tile">
+            <span class="section-tile-title">{sec.title}</span>
+            <span class="section-tile-meta">{sec.desc}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

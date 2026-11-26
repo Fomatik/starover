@@ -1,0 +1,43 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('ikons', ({ id, data }) => id !== 'ikonopis' && !data.draft);
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const allCategories = (await getCollection('ikons', ({ data }) => !data.draft))
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+---
+
+<BaseLayout title={entry.data.title}>
+  <article class="surface-card prose">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">Главная</a> <span>/</span>
+      <a href="/ikony/">Иконопись</a> <span>/</span>
+      <span>{entry.data.title}</span>
+    </nav>
+    <h1>{entry.data.title}</h1>
+
+    <div class="month-nav" aria-label="Подразделы иконописи">
+      {
+        allCategories.map((item) => {
+          const href = item.id === 'ikonopis' ? '/ikony/' : `/ikony/${item.id}/`;
+          return (
+            <a href={href} class="month-pill" aria-current={item.id === entry.id ? 'page' : undefined}>
+              {item.data.title}
+            </a>
+          );
+        })
+      }
+    </div>
+
+    <Content />
+  </article>
+</BaseLayout>

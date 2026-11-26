@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const entries = (await getCollection('pages', ({ data }) => data.section === 'prazdniki' && !data.draft))
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+---
+
+<BaseLayout title="Праздничные выпуски">
+  <article class="surface-card prose">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">Главная</a> <span>/</span> <span>Праздничные выпуски</span>
+    </nav>
+    <h1>Праздничные выпуски главной страницы</h1>
+    <p>Архив праздничных обращений, икон и песнопений к великим и двунадесятым праздникам.</p>
+
+    <div class="section-grid">
+      {
+        entries.map((item) => {
+          const slug = item.id.replace(/^prazdniki\//, '');
+          return (
+            <a href={`/prazdniki/${slug}/`} class="section-tile">
+              <span class="section-tile-title">{item.data.title}</span>
+              {item.data.audio?.src && <span class="section-tile-meta">Содержит аудиозапись песнопения</span>}
+            </a>
+          );
+        })
+      }
+    </div>
+  </article>
+</BaseLayout>

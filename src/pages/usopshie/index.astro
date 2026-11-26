@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const entries = (await getCollection('usopshie', ({ data }) => !data.draft))
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+---
+
+<BaseLayout title="Вечная память усопшим">
+  <article class="surface-card prose">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">Главная</a> <span>/</span> <span>Вечная память усопшим</span>
+    </nav>
+    <h1>Вечная память усопшим</h1>
+    <p>Памятные страницы о духовных наставниках, председателях и прихожанах общины.</p>
+
+    <div class="section-grid">
+      {
+        entries.map((item) => (
+          <a href={`/usopshie/${item.id}/`} class="section-tile">
+            <span class="section-tile-title">{item.data.title}</span>
+            {item.data.years && <span class="section-tile-meta">{item.data.years}</span>}
+            {item.data.role && <span class="section-tile-meta">{item.data.role}</span>}
+          </a>
+        ))
+      }
+    </div>
+  </article>
+</BaseLayout>

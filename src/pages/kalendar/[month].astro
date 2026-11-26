@@ -1,0 +1,57 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const months = await getCollection('kalendar');
+  return months.map((entry) => ({
+    params: { month: entry.data.monthSlug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const allMonths = (await getCollection('kalendar')).sort(
+  (a, b) => a.data.monthNumber - b.data.monthNumber,
+);
+---
+
+<BaseLayout title={`Месяцеслов — ${entry.data.title}`}>
+  <article class="surface-card prose">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">Главная</a> <span>/</span>
+      <a href="/kalendar/">Месяцеслов</a> <span>/</span>
+      <span>{entry.data.title}</span>
+    </nav>
+    <h1>Месяцеслов: {entry.data.title}</h1>
+
+    <div class="month-nav" aria-label="Месяцы года">
+      {
+        allMonths.map((m) => (
+          <a
+            href={`/kalendar/${m.data.monthSlug}/`}
+            class="month-pill"
+            data-month-number={m.data.monthNumber}
+            aria-current={m.data.monthSlug === entry.data.monthSlug ? 'page' : undefined}
+          >
+            {m.data.title}
+          </a>
+        ))
+      }
+    </div>
+
+    <Content />
+  </article>
+
+  <script is:inline>
+    (function () {
+      var curMonth = new Date().getMonth() + 1;
+      document.querySelectorAll('.month-pill[data-month-number]').forEach(function (pill) {
+        if (Number(pill.getAttribute('data-month-number')) === curMonth) {
+          pill.classList.add('is-current');
+        }
+      });
+    })();
+  </script>
+</BaseLayout>

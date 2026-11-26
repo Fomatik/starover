@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const entries = (await getCollection('video', ({ data }) => !data.draft))
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+---
+
+<BaseLayout title="Видео и документальное кино">
+  <article class="surface-card prose">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">Главная</a> <span>/</span> <span>Видео</span>
+    </nav>
+    <h1>Документальное кино и видеоматериалы</h1>
+    <p>Фильмы и видеорепортажи о старообрядцах Поморского согласия (в формате HTML5 MP4).</p>
+
+    <div class="section-grid">
+      {
+        entries.map((item) => (
+          <a href={`/video/${item.id}/`} class="section-tile">
+            <span class="section-tile-title">{item.data.title}</span>
+            {item.data.videoUrl && <span class="section-tile-meta">Смотреть видео</span>}
+          </a>
+        ))
+      }
+    </div>
+  </article>
+</BaseLayout>

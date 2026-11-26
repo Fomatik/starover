@@ -1,0 +1,35 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const indexEntry = await getEntry('pages', 'belarus');
+const { Content } = indexEntry ? await render(indexEntry) : { Content: null };
+
+const subPages = (await getCollection('pages', ({ id, data }) => data.section === 'belarus' && id !== 'belarus' && !data.draft))
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99) || a.data.title.localeCompare(b.data.title, 'ru'));
+---
+
+<BaseLayout title="Беларусь">
+  <article class="surface-card prose">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">Главная</a> <span>/</span> <span>Беларусь</span>
+    </nav>
+    <h1>{indexEntry?.data.title ?? 'Старообрядчество в Беларуси'}</h1>
+    {Content && <Content />}
+
+    <h2>Страницы и храмы раздела «Беларусь»</h2>
+    <div class="section-grid">
+      {
+        subPages.map((item) => {
+          const slug = item.id.replace(/^belarus\//, '');
+          return (
+            <a href={`/belarus/${slug}/`} class="section-tile">
+              <span class="section-tile-title">{item.data.title}</span>
+              {item.data.subsection && <span class="section-tile-meta">{item.data.subsection}</span>}
+            </a>
+          );
+        })
+      }
+    </div>
+  </article>
+</BaseLayout>

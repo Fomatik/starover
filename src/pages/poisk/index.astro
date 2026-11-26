@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Поиск по сайту" description="Полнотекстовый поиск по материалам сайта «Староверы Борисовщины»">
+  <article class="surface-card prose" data-pagefind-ignore>
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">Главная</a> <span>/</span> <span>Поиск</span>
+    </nav>
+    <h1>Поиск по сайту</h1>
+    <p>Введите слово, имя наставника, название храма или праздника для поиска по всем разделам.</p>
+
+    <div id="search" style="margin-top: 1.25rem;"></div>
+  </article>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (typeof PagefindUI !== 'undefined') {
+        new PagefindUI({
+          element: '#search',
+          showSubResults: true,
+          translations: {
+            placeholder: 'Поиск по сайту...',
+            zero_results: 'По запросу «[SEARCH_TERM]» ничего не найдено',
+            many_results: 'Найдено результатов: [COUNT]',
+            one_result: 'Найден [COUNT] результат',
+            searching: 'Поиск...',
+          },
+        });
+      }
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,41 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: starover-web
+    restart: unless-stopped
+    ports:
+      - "80:80"
+
+  umami-db:
+    image: postgres:16-alpine
+    container_name: starover-umami-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: umami
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: ${UMAMI_DB_PASSWORD:-change_me_strong_password}
+    volumes:
+      - umami-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U umami"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  umami:
+    image: ghcr.io/umami-software/umami:postgresql-latest
+    container_name: starover-umami
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      DATABASE_URL: postgresql://umami:${UMAMI_DB_PASSWORD:-change_me_strong_password}@umami-db:5432/umami
+      APP_SECRET: ${UMAMI_APP_SECRET:-change_me_random_64_char_secret}
+    depends_on:
+      umami-db:
+        condition: service_healthy
+
+volumes:
+  umami-db-data:

@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const entries = (await getCollection('vesti', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const primary = entries[0];
+const { Content } = primary ? await render(primary) : { Content: null };
+---
+
+<BaseLayout title="Вести и объявления">
+  <article class="surface-card prose">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">Главная</a> <span>/</span> <span>Вести</span>
+    </nav>
+    <h1>Вести и архив газеты «Вестник»</h1>
+
+    {
+      entries.length > 1 && (
+        <div class="section-grid">
+          {entries.map((item) => (
+            <a href={`/vesti/${item.id}/`} class="section-tile">
+              <span class="section-tile-title">{item.data.title}</span>
+              <span class="section-tile-meta">{item.data.date.toLocaleDateString('ru-RU')}</span>
+            </a>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      primary && (
+        <>
+          <h2>{primary.data.title}</h2>
+          {primary.data.attachments.length > 0 && (
+            <section style="margin-bottom: 1.5rem;">
+              <h3>Выпуски и приложения для скачивания</h3>
+              <ul class="attachment-list">
+                {primary.data.attachments.map((att) => (
+                  <li>
+                    <a href={att.url} download>
+                      <span>{att.label}</span>
+                      {att.format && <small>{att.format}</small>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {Content && <Content />}
+        </>
+      )
+    }
+  </article>
+</BaseLayout>

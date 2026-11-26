@@ -1,0 +1,32 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const mainEntry = await getEntry('ikons', 'ikonopis');
+const { Content } = mainEntry ? await render(mainEntry) : { Content: null };
+
+const categories = (await getCollection('ikons', ({ id, data }) => id !== 'ikonopis' && !data.draft))
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+---
+
+<BaseLayout title="Иконопись и ремёсла">
+  <article class="surface-card prose">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">Главная</a> <span>/</span> <span>Иконопись и ремёсла</span>
+    </nav>
+    <h1>{mainEntry?.data.title ?? 'Современная старообрядческая иконопись'}</h1>
+
+    <div class="month-nav" aria-label="Подразделы иконописи">
+      <a href="/ikony/" class="month-pill" aria-current="page">Современная иконопись</a>
+      {
+        categories.map((item) => (
+          <a href={`/ikony/${item.id}/`} class="month-pill">
+            {item.data.title}
+          </a>
+        ))
+      }
+    </div>
+
+    {Content && <Content />}
+  </article>
+</BaseLayout>

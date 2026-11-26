@@ -1,0 +1,48 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const indexEntry = await getEntry('pages', 'sovremennost');
+const { Content } = indexEntry ? await render(indexEntry) : { Content: null };
+
+const regions = [
+  { label: 'Беларусь', href: '/sovremennost/belarus/' },
+  { label: 'Борисов', href: '/sovremennost/borisov/' },
+  { label: 'Бобруйск', href: '/sovremennost/bobrujsk/' },
+  { label: 'Минск', href: '/sovremennost/minsk/' },
+  { label: 'Полоцк', href: '/sovremennost/polock/' },
+];
+
+const subPages = (await getCollection('pages', ({ id, data }) => data.section === 'sovremennost' && id !== 'sovremennost' && !data.draft))
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+---
+
+<BaseLayout title="Современность">
+  <article class="surface-card prose">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">Главная</a> <span>/</span> <span>Современность</span>
+    </nav>
+    <h1>{indexEntry?.data.title ?? 'Современная жизнь старообрядческих общин'}</h1>
+
+    <div class="month-nav" aria-label="Регионы">
+      {regions.map((r) => <a href={r.href} class="month-pill">{r.label}</a>)}
+    </div>
+
+    {Content && <Content />}
+
+    <h2>Все материалы раздела ({subPages.length})</h2>
+    <div class="section-grid">
+      {
+        subPages.map((item) => {
+          const slug = item.id.replace(/^sovremennost\//, '').replace(/\/index$/, '');
+          return (
+            <a href={`/sovremennost/${slug}/`} class="section-tile">
+              <span class="section-tile-title">{item.data.title}</span>
+              {item.data.subsection && <span class="section-tile-meta">{item.data.subsection}</span>}
+            </a>
+          );
+        })
+      }
+    </div>
+  </article>
+</BaseLayout>

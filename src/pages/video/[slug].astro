@@ -1,0 +1,57 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('video', ({ data }) => !data.draft);
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const videoUrl = entry.data.videoUrl ?? '';
+const isYouTube = videoUrl.includes('youtube.com/embed/');
+---
+
+<BaseLayout title={entry.data.title}>
+  <article class="surface-card prose">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">Главная</a> <span>/</span>
+      <a href="/video/">Видео</a> <span>/</span>
+      <span>{entry.data.title}</span>
+    </nav>
+    <h1>{entry.data.title}</h1>
+
+    {
+      videoUrl && (
+        isYouTube ? (
+          <div class="video-embed-wrap">
+            <iframe
+              src={videoUrl}
+              title={entry.data.title}
+              allowfullscreen
+              loading="lazy"
+            />
+          </div>
+        ) : (
+          <div class="media-player-box">
+            <video controls preload="metadata" src={videoUrl} poster={entry.data.poster} />
+          </div>
+        )
+      )
+    }
+
+    {
+      entry.data.audioUrl && (
+        <div class="media-player-box">
+          <audio controls preload="none" src={entry.data.audioUrl} />
+        </div>
+      )
+    }
+
+    <Content />
+  </article>
+</BaseLayout>

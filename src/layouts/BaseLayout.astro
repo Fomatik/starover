@@ -1,0 +1,237 @@
+---
+import '../styles/fonts.css';
+import '../styles/themes.css';
+import '../styles/global.css';
+import { SITE_CONFIG } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = SITE_CONFIG.description } = Astro.props;
+const pageTitle = title ? `${title} — ${SITE_CONFIG.title}` : SITE_CONFIG.title;
+const currentPath = Astro.url.pathname;
+const defaultTheme = SITE_CONFIG.defaultTheme;
+const umami = SITE_CONFIG.analytics.umami;
+---
+
+<!doctype html>
+<html lang="ru" data-theme={defaultTheme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+
+    <!-- Инициализация выбранной темы до первой отрисовки -->
+    <script is:inline define:vars={{ defaultTheme }}>
+      (function () {
+        try {
+          var saved = localStorage.getItem('starover-theme');
+          if (saved === 'classic' || saved === 'modern-strict' || saved === 'editorial') {
+            document.documentElement.setAttribute('data-theme', saved);
+          } else {
+            document.documentElement.setAttribute('data-theme', defaultTheme);
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', defaultTheme);
+        }
+      })();
+    </script>
+
+    {
+      umami.enabled && umami.websiteId && umami.scriptUrl && (
+        <script
+          defer
+          src={umami.scriptUrl}
+          data-website-id={umami.websiteId}
+        />
+      )
+    }
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span class="topbar-org">{SITE_CONFIG.contacts.organization}</span>
+
+        {
+          SITE_CONFIG.enableThemeSwitcher && (
+            <div class="theme-switcher" role="group" aria-label="Выбор варианта оформления">
+              <span class="theme-switcher-label">Оформление:</span>
+              {SITE_CONFIG.themes.map((theme) => (
+                <button
+                  type="button"
+                  class="theme-btn"
+                  data-theme-choice={theme.id}
+                  aria-pressed={theme.id === defaultTheme ? 'true' : 'false'}
+                >
+                  {theme.label}
+                </button>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-banner">
+        <a href="/" class="header-logo-link" aria-label={SITE_CONFIG.title}>
+          <img
+            src={SITE_CONFIG.header.logo}
+            alt={SITE_CONFIG.title}
+            class="header-logo"
+            width="76"
+            height="76"
+          />
+        </a>
+        <div class="header-brand">
+          <a href="/" class="header-title">{SITE_CONFIG.title}</a>
+          <p class="header-subtitle">{SITE_CONFIG.subtitle}</p>
+        </div>
+      </div>
+
+      <img
+        src={SITE_CONFIG.header.image}
+        alt="Панорама шапки сайта Староверы Борисовщины"
+        class="header-hero-strip"
+      />
+
+      <div class="site-nav-wrap">
+        <div class="container">
+          <button
+            type="button"
+            class="nav-toggle"
+            aria-expanded="false"
+            aria-controls="main-nav"
+            id="nav-toggle-btn"
+          >
+            <span>Меню разделов</span>
+            <span aria-hidden="true">☰</span>
+          </button>
+
+          <nav aria-label="Основная навигация">
+            <ul class="site-nav" id="main-nav">
+              {
+                SITE_CONFIG.nav.map((item) => {
+                  const isCurrent =
+                    item.href === '/'
+                      ? currentPath === '/'
+                      : currentPath.startsWith(item.href);
+                  return (
+                    <li>
+                      <a
+                        href={item.href}
+                        aria-current={isCurrent ? 'page' : undefined}
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  );
+                })
+              }
+              <li>
+                <a
+                  href="/poisk/"
+                  aria-current={currentPath.startsWith('/poisk/') ? 'page' : undefined}
+                >
+                  Поиск
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="site-main" data-pagefind-body>
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h2>{SITE_CONFIG.title}</h2>
+            <p>{SITE_CONFIG.header.epigraph}</p>
+            <p><em>{SITE_CONFIG.header.epigraphSource}</em></p>
+          </div>
+
+          <div>
+            <h3>Контакты общины</h3>
+            <ul style="list-style: none; padding: 0; margin: 0;">
+              {
+                SITE_CONFIG.contacts.phones.map((phone) => (
+                  <li>
+                    {phone.label}: <a href={phone.href}>{phone.value}</a>
+                  </li>
+                ))
+              }
+              <li>
+                E-mail:{' '}
+                <a href={`mailto:${SITE_CONFIG.contacts.email}`}>
+                  {SITE_CONFIG.contacts.email}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Дополнительно</h3>
+            <ul style="list-style: none; padding: 0; margin: 0;">
+              <li><a href="/kalendar/">Месяцеслов</a></li>
+              <li><a href="/ssylki/">Полезные ссылки</a></li>
+              <li><a href="/poisk/">Поиск по сайту</a></li>
+              <li><a href="/admin/">Редактор материалов (CMS)</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© {new Date().getFullYear()} {SITE_CONFIG.title}</span>
+          <span>Борисовская Покровская старообрядческая община</span>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var navBtn = document.getElementById('nav-toggle-btn');
+        var navList = document.getElementById('main-nav');
+        if (navBtn && navList) {
+          navBtn.addEventListener('click', function () {
+            var expanded = navBtn.getAttribute('aria-expanded') === 'true';
+            navBtn.setAttribute('aria-expanded', String(!expanded));
+            navList.classList.toggle('is-open', !expanded);
+          });
+        }
+
+        var buttons = document.querySelectorAll('[data-theme-choice]');
+        function syncThemeButtons(activeTheme) {
+          buttons.forEach(function (btn) {
+            var isMatch = btn.getAttribute('data-theme-choice') === activeTheme;
+            btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          });
+        }
+
+        var current = document.documentElement.getAttribute('data-theme') || 'classic';
+        syncThemeButtons(current);
+
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var nextTheme = btn.getAttribute('data-theme-choice');
+            if (!nextTheme) return;
+            document.documentElement.setAttribute('data-theme', nextTheme);
+            try {
+              localStorage.setItem('starover-theme', nextTheme);
+            } catch (e) {}
+            syncThemeButtons(nextTheme);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

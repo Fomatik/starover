@@ -1,0 +1,78 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const months = (await getCollection('kalendar')).sort(
+  (a, b) => a.data.monthNumber - b.data.monthNumber,
+);
+
+const renderedMonths = await Promise.all(
+  months.map(async (m) => ({
+    entry: m,
+    Content: (await render(m)).Content,
+  })),
+);
+---
+
+<BaseLayout title="Месяцеслов (Календарь)">
+  <article class="surface-card prose">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">Главная</a> <span>/</span> <span>Месяцеслов</span>
+    </nav>
+    <h1>Месяцеслов</h1>
+    <p id="current-month-hint">Выберите месяц или просмотрите текущий месяц календаря.</p>
+
+    <div class="month-nav" aria-label="Месяцы года">
+      {
+        months.map((m) => (
+          <a
+            href={`/kalendar/${m.data.monthSlug}/`}
+            class="month-pill"
+            data-month-number={m.data.monthNumber}
+          >
+            {m.data.title}
+          </a>
+        ))
+      }
+    </div>
+
+    <div id="kalendar-panels">
+      {
+        renderedMonths.map(({ entry, Content }) => (
+          <section
+            class="kalendar-month-panel"
+            data-month-panel={entry.data.monthNumber}
+            style={entry.data.monthNumber === 1 ? '' : 'display: none;'}
+          >
+            <h2>{entry.data.title}</h2>
+            <Content />
+          </section>
+        ))
+      }
+    </div>
+  </article>
+
+  <script is:inline>
+    (function () {
+      var curMonth = new Date().getMonth() + 1;
+      var pills = document.querySelectorAll('.month-pill[data-month-number]');
+      pills.forEach(function (pill) {
+        if (Number(pill.getAttribute('data-month-number')) === curMonth) {
+          pill.classList.add('is-current');
+        }
+      });
+      var panels = document.querySelectorAll('.kalendar-month-panel');
+      panels.forEach(function (panel) {
+        var m = Number(panel.getAttribute('data-month-panel'));
+        panel.style.display = m === curMonth ? 'block' : 'none';
+      });
+      var hint = document.getElementById('current-month-hint');
+      if (hint) {
+        var activePill = document.querySelector('.month-pill.is-current');
+        if (activePill) {
+          hint.textContent = 'Текущий месяц: ' + activePill.textContent.trim() + '. Вы можете переключиться на любой другой месяц ниже.';
+        }
+      }
+    })();
+  </script>
+</BaseLayout>
