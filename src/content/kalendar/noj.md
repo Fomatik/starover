@@ -6,47 +6,29 @@ legacyUrls:
   - "/kalendar/noj.html"
 ---
 
-<table>
+<p class="cal-archive-note">Архивный месяцеслов (календарная сетка 2018 года)</p>
+<div class="table-wrap">
+<table class="cal-grid">
 <tbody>
 <tr>
-<td class="cal-solid">
-             </td>
-<td>  </td>
-</tr>
-
-<tr>
-<td class="cal-solid">
-
-<address><b><a href="/">На
-                        главную страницу</a></b></address>
-
-</td>
-<td rowspan="14">
-<div>
-<div>
-<div> 2018 год
-<table>
-<tbody>
-<tr>
-<td> </td>
-<td class="tit" colspan="5">
-<span><b>Ноябрь</b></span> 
-</td>
+<th class="tit" colspan="7">
+<span><b>Ноябрь</b></span>
+</th>
 </tr>
 <tr>
-<td class="arch_days"> 
+<td class="arch_days">
 <b>Вс</b></td>
-<td class="arch_days"> 
+<td class="arch_days">
 <b>Пн</b></td>
-<td class="arch_days"> 
+<td class="arch_days">
 <b>Вт</b></td>
-<td class="arch_days"> 
+<td class="arch_days">
 <b>Ср</b></td>
-<td class="arch_days"> 
+<td class="arch_days">
 <b>Чт</b></td>
-<td class="arch_days"> 
+<td class="arch_days">
 <b>Пт</b></td>
-<td class="arch_days"> 
+<td class="arch_days">
 <b>Сб</b></td>
 </tr>
 <tr>
@@ -131,133 +113,11 @@ legacyUrls:
 </tr>
 </tbody>
 </table>
-
 </div>
-<div>
-<table>
-<tbody>
-<tr>
-<td class="cal-solid"> </td>
-<td>
-                          Сплошная седмица</td>
-</tr>
-</tbody>
-</table>
-<table>
-<tbody>
-<tr>
-<td class="cal-memorial"> </td>
-<td>
-                          Дни поминовения усопших</td>
-</tr>
-</tbody>
-</table>
-<table>
-<tbody>
-<tr>
-<td class="cal-fast"> </td>
-<td>
-                          Пост</td>
-</tr>
-</tbody>
-</table>
-<table>
-<tbody>
-<tr>
-<td class="cal-fast"> <b>р</b></td>
-<td>
-                          Трапеза с рыбой</td>
-</tr>
-</tbody>
-</table>
-<table>
-<tbody>
-<tr>
-<td class="cal-fast"> <b>м</b></td>
-<td>
-                          Трапеза с маслом</td>
-</tr>
-</tbody>
-</table>
-<h4>4 ноября - <span>Казанской
-                        иконы Пресвяятыя Богородицы.</span></h4>
-<h4>8 ноября - <span>
-                        Св.Великомученика Димитрия.</span><br/>
-<br/>
-<em>
-<strong>21 ноября</strong></em> - <span>
-                      Собор святаго архистратига МИХАИЛА и прочих бесплотных
-                      сил.</span><br/>
-<br/>
-<em>
-<strong>26 ноября</strong></em> - <span>
-                      Иже во святых отца нашего Иоанна Златоустаго, архиеп.
-                      Константинопольского.</span><br/>
-<br/>
-с 28 ноября по 6 января - <span>
-                      Рождественский (Филиппов) пост.</span></h4>
-</div>
-
-</div>
-</div>
-</td>
-</tr>
-<tr>
-<td class="cal-solid">
-<a href="/kalendar/sent/">Сентябрь</a></td>
-</tr>
-<tr>
-<td class="cal-solid">
-<a href="/kalendar/okt/">Октябрь</a></td>
-</tr>
-<tr>
-<td class="cal-solid">
-Ноябрь</td>
-</tr>
-<tr>
-<td class="cal-solid">
-<a href="/kalendar/dek/">Декабрь</a></td>
-</tr>
-<tr>
-<td class="cal-solid">
-<a href="/kalendar/janv/">Январь</a></td>
-</tr>
-<tr>
-<td class="cal-solid">
-<a href="/kalendar/fev/">Февраль</a></td>
-</tr>
-<tr>
-<td class="cal-solid">
-<a href="/kalendar/mart/">Март</a></td>
-</tr>
-<tr>
-<td class="cal-solid">
-<a href="/kalendar/apr/">Апрель</a></td>
-</tr>
-<tr>
-<td class="cal-solid">
-<a href="/kalendar/maj/">Май</a></td>
-</tr>
-<tr>
-<td class="cal-solid">
-<a href="/kalendar/ijun/">Июнь</a></td>
-</tr>
-<tr>
-<td class="cal-solid">
-<a href="/kalendar/ijul/">Июль</a></td>
-</tr>
-<tr>
-<td class="cal-solid">
-<a href="/kalendar/aug/">Август</a></td>
-</tr>
-<tr>
-<td class="cal-solid">
-
-</td>
-</tr>
-
-<tr>
-<td class="cal-solid" colspan="2"> </td>
-</tr>
-</tbody>
-</table>
+<ul class="cal-legend">
+<li><span>Сплошная седмица</span></li>
+<li><span>Дни поминовения усопших</span></li>
+<li><span>Пост</span></li>
+<li><span class="cal-swatch cal-fast">р</span><span>Трапеза с рыбой</span></li>
+<li><span class="cal-swatch cal-fast">м</span><span>Трапеза с маслом</span></li>
+</ul>

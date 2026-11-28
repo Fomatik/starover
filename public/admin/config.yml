@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: starover-pomorec/site-astro
+  repo: Fomatik/starover
   branch: main
   # Для Gitea/Forgejo (например, self-hosted на VPS) замените name на gitea или forgejo
   # и укажите base_url: https://git.starover-pomorec.by

@@ -7,46 +7,30 @@ import { SITE_CONFIG } from '../config/site';
 interface Props {
   title?: string;
   description?: string;
+  fullBleed?: boolean;
 }
 
-const { title, description = SITE_CONFIG.description } = Astro.props;
+const { title, description = SITE_CONFIG.description, fullBleed = false } = Astro.props;
 const pageTitle = title ? `${title} — ${SITE_CONFIG.title}` : SITE_CONFIG.title;
 const currentPath = Astro.url.pathname;
-const defaultTheme = SITE_CONFIG.defaultTheme;
 const umami = SITE_CONFIG.analytics.umami;
+
+function isNavItemActive(href: string, prefixes?: readonly string[]): boolean {
+  if (href === '/') return currentPath === '/';
+  if (prefixes && prefixes.length > 0) {
+    return prefixes.some((prefix) => currentPath.startsWith(prefix));
+  }
+  return currentPath.startsWith(href);
+}
 ---
 
 <!doctype html>
-<html lang="ru" data-theme={defaultTheme}>
+<html lang="ru" data-theme="classic">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-
-    <!-- Инициализация выбранной темы до первой отрисовки -->
-    <script is:inline define:vars={{ defaultTheme }}>
-      (function () {
-        var valid = ['classic', 'modern-strict', 'editorial', 'bethel'];
-        try {
-          var params = new URLSearchParams(window.location.search);
-          var urlTheme = params.get('theme');
-          if (urlTheme && valid.indexOf(urlTheme) !== -1) {
-            document.documentElement.setAttribute('data-theme', urlTheme);
-            localStorage.setItem('starover-theme', urlTheme);
-            return;
-          }
-          var saved = localStorage.getItem('starover-theme');
-          if (saved && valid.indexOf(saved) !== -1) {
-            document.documentElement.setAttribute('data-theme', saved);
-          } else {
-            document.documentElement.setAttribute('data-theme', defaultTheme);
-          }
-        } catch (e) {
-          document.documentElement.setAttribute('data-theme', defaultTheme);
-        }
-      })();
-    </script>
 
     {
       umami.enabled && umami.websiteId && umami.scriptUrl && (
@@ -59,118 +43,176 @@ const umami = SITE_CONFIG.analytics.umami;
     }
   </head>
   <body>
-    <div class="topbar">
-      <div class="container topbar-inner">
-        <span class="topbar-org">{SITE_CONFIG.contacts.organization}</span>
-
-        {
-          SITE_CONFIG.enableThemeSwitcher && (
-            <div class="theme-switcher" role="group" aria-label="Выбор варианта оформления">
-              <span class="theme-switcher-label">Оформление:</span>
-              {SITE_CONFIG.themes.map((theme) => (
-                <button
-                  type="button"
-                  class="theme-btn"
-                  data-theme-choice={theme.id}
-                  aria-pressed={theme.id === defaultTheme ? 'true' : 'false'}
-                >
-                  {theme.label}
-                </button>
-              ))}
-            </div>
-          )
-        }
-      </div>
-    </div>
-
     <header class="site-header">
-      <div class="container header-banner">
-        <a href="/" class="header-logo-link" aria-label={SITE_CONFIG.title}>
-          <img
-            src={SITE_CONFIG.header.logo}
-            alt={SITE_CONFIG.title}
+      <div class="container header-bar">
+        <a href="/" class="header-brand-link" aria-label={SITE_CONFIG.title}>
+          <svg
             class="header-logo"
-            width="76"
-            height="76"
-          />
+            viewBox="0 0 64 64"
+            width="44"
+            height="44"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="32" cy="32" r="29" stroke="var(--accent-gold)" stroke-width="2" fill="var(--bg-page)" />
+            <circle cx="32" cy="32" r="24" stroke="var(--accent-primary)" stroke-width="1" stroke-opacity="0.3" />
+            <path d="M32 11v42" stroke="var(--accent-primary)" stroke-width="3.4" stroke-linecap="square" />
+            <path d="M23 18h18" stroke="var(--accent-primary)" stroke-width="3" stroke-linecap="square" />
+            <path d="M16 27.5h32" stroke="var(--accent-primary)" stroke-width="3.4" stroke-linecap="square" />
+            <path d="M23 45l18-5" stroke="var(--accent-primary)" stroke-width="3" stroke-linecap="square" />
+          </svg>
+          <span class="header-brand-text">
+            <span class="header-title">{SITE_CONFIG.title}</span>
+            <span class="header-subtitle">Борисовская Покровская община</span>
+          </span>
         </a>
-        <div class="header-brand">
-          <a href="/" class="header-title">{SITE_CONFIG.title}</a>
-          <p class="header-subtitle">{SITE_CONFIG.subtitle}</p>
-        </div>
-      </div>
 
-      <img
-        src={SITE_CONFIG.header.image}
-        alt="Панорама шапки сайта Староверы Борисовщины"
-        class="header-hero-strip"
-      />
+        <nav class="header-nav-wrap" aria-label="Основная навигация">
+          <ul class="site-nav" id="main-nav">
+            {
+              SITE_CONFIG.nav.map((item) => {
+                const isCurrent = isNavItemActive(item.href, item.matchPrefixes);
+                const hasChildren = 'children' in item && item.children && item.children.length > 0;
+                return (
+                  <li class={hasChildren ? 'nav-item has-dropdown' : 'nav-item'}>
+                    <div class="nav-link-row">
+                      <a
+                        href={item.href}
+                        class="nav-link"
+                        aria-current={isCurrent ? 'page' : undefined}
+                      >
+                        {item.label}
+                        {hasChildren && <span class="nav-caret" aria-hidden="true">▾</span>}
+                      </a>
+                      {hasChildren && (
+                        <button
+                          type="button"
+                          class="nav-sub-toggle"
+                          aria-expanded="false"
+                          aria-label={`Открыть подменю «${item.label}»`}
+                        >
+                          ▾
+                        </button>
+                      )}
+                    </div>
+                    {hasChildren && item.children && (
+                      <ul class="nav-dropdown">
+                        {item.children.map((sub) => (
+                          <li>
+                            <a
+                              href={sub.href}
+                              aria-current={currentPath === sub.href ? 'page' : undefined}
+                            >
+                              {sub.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </nav>
 
-      <div class="site-nav-wrap">
-        <div class="container">
+        <div class="header-actions">
+          <div class="header-search-wrap" id="header-search-wrap">
+            <button
+              type="button"
+              class="header-icon-btn"
+              id="header-search-toggle"
+              aria-expanded="false"
+              aria-controls="header-search-form"
+              aria-label="Открыть поиск по сайту"
+              title="Поиск по сайту"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+              </svg>
+            </button>
+
+            <form
+              action="/poisk/"
+              method="get"
+              class="header-search-form"
+              id="header-search-form"
+              hidden
+              role="search"
+            >
+              <label for="header-search-input" class="sr-only">Поиск по сайту</label>
+              <input
+                type="search"
+                id="header-search-input"
+                name="q"
+                placeholder="Поиск по материалам..."
+                autocomplete="off"
+              />
+              <button type="submit" class="header-search-submit" aria-label="Найти">Найти</button>
+              <button
+                type="button"
+                class="header-search-close"
+                id="header-search-close"
+                aria-label="Закрыть поиск"
+              >
+                ×
+              </button>
+            </form>
+          </div>
+
           <button
             type="button"
             class="nav-toggle"
             aria-expanded="false"
             aria-controls="main-nav"
             id="nav-toggle-btn"
+            aria-label="Открыть меню"
           >
-            <span>Меню разделов</span>
-            <span aria-hidden="true">☰</span>
+            <span class="nav-toggle-icon" aria-hidden="true">☰</span>
+            <span class="nav-toggle-label">Меню</span>
           </button>
-
-          <nav aria-label="Основная навигация">
-            <ul class="site-nav" id="main-nav">
-              {
-                SITE_CONFIG.nav.map((item) => {
-                  const isCurrent =
-                    item.href === '/'
-                      ? currentPath === '/'
-                      : currentPath.startsWith(item.href);
-                  return (
-                    <li>
-                      <a
-                        href={item.href}
-                        aria-current={isCurrent ? 'page' : undefined}
-                      >
-                        {item.label}
-                      </a>
-                    </li>
-                  );
-                })
-              }
-              <li>
-                <a
-                  href="/poisk/"
-                  aria-current={currentPath.startsWith('/poisk/') ? 'page' : undefined}
-                >
-                  Поиск
-                </a>
-              </li>
-            </ul>
-          </nav>
         </div>
       </div>
     </header>
 
-    <main class="site-main" data-pagefind-body>
-      <div class="container">
-        <slot />
-      </div>
+    <main class={fullBleed ? 'site-main site-main--full' : 'site-main'} data-pagefind-body>
+      {
+        fullBleed ? (
+          <slot />
+        ) : (
+          <div class="container">
+            <slot />
+          </div>
+        )
+      }
     </main>
 
     <footer class="site-footer">
       <div class="container">
-        <div class="footer-grid">
-          <div>
+        <div class="footer-grid footer-grid--compact">
+          <div class="footer-col-about">
             <h2>{SITE_CONFIG.title}</h2>
-            <p>{SITE_CONFIG.header.epigraph}</p>
-            <p><em>{SITE_CONFIG.header.epigraphSource}</em></p>
+            <p class="footer-epigraph">{SITE_CONFIG.header.epigraph}</p>
+            <p class="footer-source"><em>{SITE_CONFIG.header.epigraphSource}</em></p>
           </div>
 
-          <div>
-            <h3>Контакты общины</h3>
-            <ul style="list-style: none; padding: 0; margin: 0;">
+          <div class="footer-col-emblem">
+            <a href="/" class="footer-logo-badge" aria-label="На главную">
+              <svg viewBox="0 0 64 64" width="54" height="54" fill="none" aria-hidden="true">
+                <circle cx="32" cy="32" r="29" stroke="var(--accent-gold)" stroke-width="2" fill="rgba(253,250,242,0.08)" />
+                <path d="M32 12v40" stroke="var(--accent-gold)" stroke-width="3.2" stroke-linecap="square" />
+                <path d="M23 19h18" stroke="var(--accent-gold)" stroke-width="2.8" stroke-linecap="square" />
+                <path d="M17 28h30" stroke="var(--accent-gold)" stroke-width="3.2" stroke-linecap="square" />
+                <path d="M23 45l18-5" stroke="var(--accent-gold)" stroke-width="2.8" stroke-linecap="square" />
+              </svg>
+              <span>Древлеправославная Поморская Церковь</span>
+            </a>
+          </div>
+
+          <div class="footer-col-contacts">
+            <h3>Наши контакты</h3>
+            <ul class="footer-links">
               {
                 SITE_CONFIG.contacts.phones.map((phone) => (
                   <li>
@@ -186,24 +228,31 @@ const umami = SITE_CONFIG.analytics.umami;
               </li>
             </ul>
           </div>
-
-          <div>
-            <h3>Дополнительно</h3>
-            <ul style="list-style: none; padding: 0; margin: 0;">
-              <li><a href="/kalendar/">Месяцеслов</a></li>
-              <li><a href="/ssylki/">Полезные ссылки</a></li>
-              <li><a href="/poisk/">Поиск по сайту</a></li>
-              <li><a href="/admin/">Редактор материалов (CMS)</a></li>
-            </ul>
-          </div>
         </div>
 
         <div class="footer-bottom">
-          <span>© {new Date().getFullYear()} {SITE_CONFIG.title}</span>
-          <span>Борисовская Покровская старообрядческая община</span>
+          <span>© {new Date().getFullYear()} {SITE_CONFIG.title} · Борисовская Покровская старообрядческая община</span>
+          <span class="footer-bottom-links">
+            <a href="/ob-obshine/">Об общине</a>
+            <span>·</span>
+            <a href="/kalendar/">Месяцеслов</a>
+            <span>·</span>
+            <a href="/poisk/">Поиск по сайту</a>
+          </span>
         </div>
       </div>
     </footer>
+
+    <button
+      type="button"
+      id="scroll-top-btn"
+      class="scroll-top-btn"
+      aria-label="Прокрутить вверх"
+      title="Наверх"
+      hidden
+    >
+      ↑
+    </button>
 
     <script is:inline>
       (function () {
@@ -214,31 +263,62 @@ const umami = SITE_CONFIG.analytics.umami;
             var expanded = navBtn.getAttribute('aria-expanded') === 'true';
             navBtn.setAttribute('aria-expanded', String(!expanded));
             navList.classList.toggle('is-open', !expanded);
+            var icon = navBtn.querySelector('.nav-toggle-icon');
+            if (icon) icon.textContent = expanded ? '☰' : '×';
           });
         }
 
-        var buttons = document.querySelectorAll('[data-theme-choice]');
-        function syncThemeButtons(activeTheme) {
-          buttons.forEach(function (btn) {
-            var isMatch = btn.getAttribute('data-theme-choice') === activeTheme;
-            btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
-          });
-        }
-
-        var current = document.documentElement.getAttribute('data-theme') || 'classic';
-        syncThemeButtons(current);
-
-        buttons.forEach(function (btn) {
+        document.querySelectorAll('.nav-sub-toggle').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            var nextTheme = btn.getAttribute('data-theme-choice');
-            if (!nextTheme) return;
-            document.documentElement.setAttribute('data-theme', nextTheme);
-            try {
-              localStorage.setItem('starover-theme', nextTheme);
-            } catch (e) {}
-            syncThemeButtons(nextTheme);
+            var item = btn.closest('.nav-item');
+            if (!item) return;
+            var expanded = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', String(!expanded));
+            item.classList.toggle('is-dropdown-open', !expanded);
           });
         });
+
+        var searchToggle = document.getElementById('header-search-toggle');
+        var searchForm = document.getElementById('header-search-form');
+        var searchClose = document.getElementById('header-search-close');
+        var searchInput = document.getElementById('header-search-input');
+
+        if (searchToggle && searchForm) {
+          searchToggle.addEventListener('click', function () {
+            var isHidden = searchForm.hasAttribute('hidden');
+            if (isHidden) {
+              searchForm.removeAttribute('hidden');
+              searchToggle.setAttribute('aria-expanded', 'true');
+              if (searchInput) searchInput.focus();
+            } else {
+              searchForm.setAttribute('hidden', '');
+              searchToggle.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+
+        if (searchClose && searchForm && searchToggle) {
+          searchClose.addEventListener('click', function () {
+            searchForm.setAttribute('hidden', '');
+            searchToggle.setAttribute('aria-expanded', 'false');
+            searchToggle.focus();
+          });
+        }
+
+        var topBtn = document.getElementById('scroll-top-btn');
+        if (topBtn) {
+          window.addEventListener('scroll', function () {
+            if (window.scrollY > 360) {
+              topBtn.removeAttribute('hidden');
+            } else {
+              topBtn.setAttribute('hidden', '');
+            }
+          }, { passive: true });
+
+          topBtn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
       })();
     </script>
   </body>

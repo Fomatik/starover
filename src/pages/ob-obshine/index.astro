@@ -1,0 +1,96 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import SectionSidebar from '../../components/SectionSidebar.astro';
+
+const [historyEntry, churchEntry, borisovHistoryEntry, mentors] = await Promise.all([
+  getEntry('pages', 'istorija'),
+  getEntry('pages', 'belarus/hramy/borisov'),
+  getEntry('pages', 'sovremennost/borisov/istorija-obshiny'),
+  getCollection(
+    'pages',
+    ({ id, data }) =>
+      data.section === 'istorija' &&
+      id !== 'istorija' &&
+      !['istorija/sjo', 'istorija/sv', 'istorija/osv', 'istorija/foto', 'istorija/1-1', 'istorija/1-2'].includes(id) &&
+      !data.draft,
+  ),
+]);
+
+const { Content: HistoryContent } = historyEntry ? await render(historyEntry) : { Content: null };
+
+const sortedMentors = mentors.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+
+const sidebarLinks = [
+  { title: 'Покровский храм в Борисове', href: '/belarus/hramy/borisov/', meta: 'История и фото' },
+  { title: 'События Борисовской общины', href: '/sovremennost/borisov/', meta: 'Новости общины' },
+  { title: 'Старообрядческие храмы Беларуси', href: '/belarus/hramy/', meta: 'Фотокаталог' },
+  { title: 'Вечная память усопшим', href: '/usopshie/', meta: 'Наставники и прихожане' },
+];
+---
+
+<BaseLayout
+  title="Об общине"
+  description="История и современность Борисовской Покровской старообрядческой общины Древлеправославной Поморской Церкви"
+  fullBleed={true}
+>
+  <PageBanner
+    title="Борисовская Покровская община"
+    subtitle="Древлеправославная Поморская Церковь · история, храм и наставники"
+    breadcrumbs={[{ label: 'Об общине' }]}
+  />
+
+  <div class="container content-with-sidebar">
+    <article class="surface-card prose">
+      <div class="about-highlights">
+        <a href="/belarus/hramy/borisov/" class="section-tile">
+          <span class="section-tile-title">Покровский храм в Борисове</span>
+          <span class="section-tile-meta">Памятник деревянного зодчества XVIII века, переданный общине в 1989 году</span>
+        </a>
+        {
+          borisovHistoryEntry && (
+            <a href="/sovremennost/borisov/istorija-obshiny/" class="section-tile">
+              <span class="section-tile-title">Доклад к 20-летию освящения</span>
+              <span class="section-tile-meta">Летопись возрождения и приходской жизни Борисовской общины</span>
+            </a>
+          )
+        }
+        <a href="/usopshie/" class="section-tile">
+          <span class="section-tile-title">Вечная память усопшим</span>
+          <span class="section-tile-meta">Памятные страницы о наставниках, председателях и прихожанах</span>
+        </a>
+        <a href="/kontakty/" class="section-tile">
+          <span class="section-tile-title">Контакты настоятеля</span>
+          <span class="section-tile-meta">Телефоны и электронная почта для обращения в общину</span>
+        </a>
+      </div>
+
+      {HistoryContent && <HistoryContent />}
+
+      <h2>Духовные наставники Борисовской общины</h2>
+      <div class="section-grid">
+        {
+          sortedMentors.map((item) => {
+            const slug = item.id.replace(/^istorija\//, '');
+            return (
+              <a href={`/istorija/${slug}/`} class="section-tile">
+                <span class="section-tile-title">{item.data.title}</span>
+              </a>
+            );
+          })
+        }
+      </div>
+
+      {
+        churchEntry && (
+          <p class="back-link">
+            <a href="/belarus/hramy/borisov/">Подробнее о Покровском храме в Борисове →</a>
+          </p>
+        )
+      }
+    </article>
+
+    <SectionSidebar recentLinks={sidebarLinks} />
+  </div>
+</BaseLayout>

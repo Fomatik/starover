@@ -1,5 +1,5 @@
 ---
-title: "List"
+title: "Архивные документы и списки (приложение)"
 section: "sovremennost"
 subsection: "belarus"
 order: 30

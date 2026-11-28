@@ -1,0 +1,133 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import SectionSidebar from '../../components/SectionSidebar.astro';
+import { getAudioCatalog, getIkonPreview } from '../../utils/content';
+
+const [videos, ikons, vesti] = await Promise.all([
+  getCollection('video', ({ data }) => !data.draft),
+  getCollection('ikons', ({ data }) => !data.draft),
+  getCollection('vesti', ({ data }) => !data.draft),
+]);
+
+const sortedVideos = videos.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const sortedIkons = ikons.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const audioTracks = getAudioCatalog();
+const vestnik = vesti[0];
+
+const sidebarLinks = [
+  { title: 'Все документальные фильмы', href: '/video/', meta: `${sortedVideos.length} материалов` },
+  { title: 'Праздничные песнопения (Аудио)', href: '/media/audio/', meta: `${audioTracks.length} записей` },
+  { title: 'Иконопись и ремёсла', href: '/ikony/', meta: `${sortedIkons.length} разделов` },
+  { title: 'Газета «Вестник» (PDF/DjVu)', href: '/vesti/', meta: 'Архив выпусков' },
+];
+---
+
+<BaseLayout
+  title="Медиа"
+  description="Документальные фильмы, песнопения, иконопись и ремёсла, газета «Вестник» и полезные ссылки"
+  fullBleed={true}
+>
+  <PageBanner
+    title="Медиа"
+    subtitle="смотрим, слушаем и изучаем духовное наследие"
+    breadcrumbs={[{ label: 'Медиа' }]}
+  />
+
+  <div class="container content-with-sidebar">
+    <div class="media-hub">
+      <section class="surface-card media-hub-block">
+        <div class="media-block-head">
+          <div>
+            <h2>Видео и документальные фильмы</h2>
+            <p class="media-block-desc">Фильмы и телесюжеты о старообрядцах Поморского согласия и общинах Беларуси.</p>
+          </div>
+          <a href="/video/" class="btn-outline btn-sm">Все видео →</a>
+        </div>
+        <div class="section-grid">
+          {
+            sortedVideos.map((v) => (
+              <a href={`/video/${v.id}/`} class="section-tile">
+                <span class="section-tile-title">{v.data.title}</span>
+                <span class="section-tile-meta">Смотреть фильм</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="surface-card media-hub-block">
+        <div class="media-block-head">
+          <div>
+            <h2>Аудио и богослужебные песнопения</h2>
+            <p class="media-block-desc">Праздничные песнопения знаменного распева со страниц великих праздников.</p>
+          </div>
+          <a href="/media/audio/" class="btn-outline btn-sm">Весь раздел аудио →</a>
+        </div>
+        <div class="audio-compact-list">
+          {
+            audioTracks.slice(0, 3).map((track) => (
+              <div class="media-player-box">
+                <div class="audio-track-head">
+                  <strong>{track.title}</strong>
+                  {track.relatedHref && (
+                    <a href={track.relatedHref} class="audio-track-link">{track.relatedTitle}</a>
+                  )}
+                </div>
+                <audio controls src={track.src} preload="none" />
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="surface-card media-hub-block">
+        <div class="media-block-head">
+          <div>
+            <h2>Иконопись, литьё и ремёсла</h2>
+            <p class="media-block-desc">Иконописные традиции, старинное медное литьё, резьба по дереву, вышивка и лубок.</p>
+          </div>
+          <a href="/ikony/" class="btn-outline btn-sm">Открыть все галереи →</a>
+        </div>
+        <div class="media-card-grid">
+          {
+            sortedIkons.map((ikon) => (
+              <a href={ikon.id === 'ikonopis' ? '/ikony/' : `/ikony/${ikon.id}/`} class="media-visual-card">
+                <div class="media-visual-thumb">
+                  <img src={getIkonPreview(ikon)} alt={ikon.data.title} loading="lazy" />
+                </div>
+                <span class="media-visual-title">{ikon.data.title}</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="surface-card media-hub-block">
+        <div class="media-block-head">
+          <div>
+            <h2>Газета «Вестник» и справочные ссылки</h2>
+            <p class="media-block-desc">Печатный орган Центрального Совета ДПЦ в РБ и проверенные старообрядческие ресурсы.</p>
+          </div>
+        </div>
+        <div class="section-grid">
+          {
+            vestnik && (
+              <a href="/vesti/" class="section-tile">
+                <span class="section-tile-title">Газета «Вестник ЦС ДПЦ в РБ»</span>
+                <span class="section-tile-meta">Архив номеров в форматах PDF и DjVu ({vestnik.data.attachments.length} файлов)</span>
+              </a>
+            )
+          }
+          <a href="/ssylki/" class="section-tile">
+            <span class="section-tile-title">Полезные старообрядческие ссылки</span>
+            <span class="section-tile-meta">Подборка дружественных ресурсов и общин</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <SectionSidebar recentLinks={sidebarLinks} />
+  </div>
+</BaseLayout>

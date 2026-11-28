@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import SectionSidebar from '../../components/SectionSidebar.astro';
+import { getAllArticles } from '../../utils/content';
+
+const articles = await getAllArticles();
+
+const categories = [
+  { key: 'all', label: 'Все материалы', count: articles.length },
+  { key: 'istorija', label: 'История общины', count: articles.filter((i) => i.categoryKey === 'istorija').length },
+  { key: 'belarus', label: 'Староверие в Беларуси', count: articles.filter((i) => i.categoryKey === 'belarus').length },
+  { key: 'hramy', label: 'Храмы Беларуси', count: articles.filter((i) => i.categoryKey === 'hramy').length },
+  { key: 'usopshie', label: 'Вечная память усопшим', count: articles.filter((i) => i.categoryKey === 'usopshie').length },
+  { key: 'prazdniki', label: 'Праздничные слова', count: articles.filter((i) => i.categoryKey === 'prazdniki').length },
+].filter((c) => c.count > 0);
+
+const sidebarLinks = [
+  { title: 'Фотокаталог храмов Беларуси', href: '/belarus/hramy/', meta: 'Все области' },
+  { title: 'Наставники Борисовской общины', href: '/istorija/nastavniki/', meta: 'История' },
+  { title: 'Праздничные выпуски', href: '/prazdniki/', meta: 'Архив' },
+  { title: 'Вечная память усопшим', href: '/usopshie/', meta: 'Памятные страницы' },
+];
+---
+
+<BaseLayout
+  title="Статьи"
+  description="Исторические исследования, старообрядческие храмы Беларуси, наставники, усопшие и праздничные поучения"
+  fullBleed={true}
+>
+  <PageBanner
+    title="Статьи"
+    subtitle="история староверия, храмы Беларуси, духовные наставники и праздничные поучения"
+    breadcrumbs={[{ label: 'Статьи' }]}
+  />
+
+  <div class="container content-with-sidebar">
+    <div class="feed-column">
+      <div class="filter-bar" role="group" aria-label="Рубрики статей">
+        {
+          categories.map((cat, idx) => (
+            <button
+              type="button"
+              class={idx === 0 ? 'filter-pill is-active' : 'filter-pill'}
+              data-article-filter={cat.key}
+            >
+              {cat.label} <span class="filter-count">{cat.count}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="feed-list" id="articles-feed-list">
+        {
+          articles.map((item) => (
+            <article class="surface-card feed-card" data-category={item.categoryKey}>
+              <a href={item.href} class="feed-card-thumb">
+                <img src={item.image} alt={item.title} loading="lazy" />
+              </a>
+              <div class="feed-card-body">
+                <div class="feed-card-meta">
+                  <span class="meta-badge">{item.categoryLabel}</span>
+                  {item.meta && <span class="feed-date">{item.meta}</span>}
+                </div>
+                <h2 class="feed-card-title">
+                  <a href={item.href}>{item.title}</a>
+                </h2>
+                {item.excerpt && <p class="feed-card-excerpt">{item.excerpt}</p>}
+                <a href={item.href} class="btn-outline btn-sm">Читать далее</a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="surface-card archive-catalog-box">
+        <h2>Тематические оглавления</h2>
+        <div class="section-grid">
+          <a href="/istorija/" class="section-tile">
+            <span class="section-tile-title">История Борисовщины</span>
+            <span class="section-tile-meta">Архивные документы, наставники, очерки</span>
+          </a>
+          <a href="/belarus/hramy/" class="section-tile">
+            <span class="section-tile-title">Храмы Беларуси</span>
+            <span class="section-tile-meta">Фотокаталог храмов по областям</span>
+          </a>
+          <a href="/usopshie/" class="section-tile">
+            <span class="section-tile-title">Вечная память усопшим</span>
+            <span class="section-tile-meta">Биографии наставников и прихожан</span>
+          </a>
+          <a href="/prazdniki/" class="section-tile">
+            <span class="section-tile-title">Праздничные выпуски</span>
+            <span class="section-tile-meta">Слова и песнопения к великим праздникам</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <SectionSidebar recentLinks={sidebarLinks} />
+  </div>
+
+  <script is:inline>
+    (function () {
+      var buttons = document.querySelectorAll('[data-article-filter]');
+      var cards = document.querySelectorAll('#articles-feed-list [data-category]');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-article-filter');
+          buttons.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          cards.forEach(function (card) {
+            var show = key === 'all' || card.getAttribute('data-category') === key;
+            card.style.display = show ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

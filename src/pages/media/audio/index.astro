@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageBanner from '../../../components/PageBanner.astro';
+import SectionSidebar from '../../../components/SectionSidebar.astro';
+import { getAudioCatalog } from '../../../utils/content';
+
+const tracks = getAudioCatalog();
+
+const sidebarLinks = [
+  { title: 'Все разделы медиатеки', href: '/media/', meta: 'Медиа' },
+  { title: 'Видео и документальные фильмы', href: '/video/', meta: '5 фильмов' },
+  { title: 'Праздничные выпуски', href: '/prazdniki/', meta: 'Слова и иконы' },
+];
+---
+
+<BaseLayout
+  title="Аудио и песнопения"
+  description="Богослужебные и праздничные песнопения поморского согласия"
+  fullBleed={true}
+>
+  <PageBanner
+    title="Аудио и песнопения"
+    subtitle="духовные песнопения старообрядцев поморского согласия"
+    breadcrumbs={[
+      { label: 'Медиа', href: '/media/' },
+      { label: 'Аудио' },
+    ]}
+  />
+
+  <div class="container content-with-sidebar">
+    <article class="surface-card prose">
+      <p>
+        Здесь собраны все аудиозаписи богослужебных и праздничных песнопений с сайта «Староверы Борисовщины».
+        Вы можете прослушать их прямо в браузере или перейти к соответствующим праздничным выпускам.
+      </p>
+
+      <div class="audio-compact-list">
+        {
+          tracks.map((track) => (
+            <section class="media-player-box">
+              <div class="audio-track-head">
+                <strong>{track.title}</strong>
+                {track.relatedHref && (
+                  <a href={track.relatedHref} class="audio-track-link">{track.relatedTitle} →</a>
+                )}
+              </div>
+              <audio controls src={track.src} preload="none" />
+            </section>
+          ))
+        }
+      </div>
+
+      <p class="back-link">
+        <a href="/media/">← Вернуться в раздел «Медиа»</a>
+      </p>
+    </article>
+
+    <SectionSidebar recentLinks={sidebarLinks} />
+  </div>
+</BaseLayout>

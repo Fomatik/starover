@@ -1,31 +1,16 @@
 ---
-title: "вернуться"
+title: "Храм в д. Буловишки (Браславский р-н)"
 section: "belarus"
 subsection: "hramy"
 order: 20
 churchSlavonic: false
 legacyUrls:
   - "/Belarus/Hrambl/bulovishki.html"
+oblast: "Витебская область"
 ---
 
-<div>
-<table>
-<tr>
-<td>
-<p>
-
-<span>Деревня </span>
-<span>
-Буловишки,</span></p>
-<p>
-<span>
-Браславский р-н.</span><img alt="" loading="lazy" src="/media/belarus/hrambl/bulovishki/bulovishki.jpg"/><img alt="" loading="lazy" src="/media/belarus/hrambl/bulovishki/bulovishki1.jpg"/><img alt="" loading="lazy" src="/media/belarus/hrambl/bulovishki/bulovishki2.jpg"/><img alt="" loading="lazy" src="/media/belarus/hrambl/bulovishki/bulovishki3.jpg"/></p>
-
-<h2>
-<span>вернуться</span><br/>
-<a href="/belarus/hramy/#begin">
-<img alt="" loading="lazy" src="/media/sovremen/image/s1_2.gif"/></a></h2>
-</td>
-</tr>
-</table>
+<p>Деревня Буловишки,</p>
+<p>Браславский р-н.</p>
+<div class="ikon-gallery">
+<figure class="ikon-card"><a href="/media/belarus/hrambl/bulovishki/bulovishki.jpg" target="_blank" rel="noopener"><img src="/media/belarus/hrambl/bulovishki/bulovishki.jpg" alt="Фото храма" loading="lazy" /></a></figure><figure class="ikon-card"><a href="/media/belarus/hrambl/bulovishki/bulovishki1.jpg" target="_blank" rel="noopener"><img src="/media/belarus/hrambl/bulovishki/bulovishki1.jpg" alt="Фото храма" loading="lazy" /></a></figure><figure class="ikon-card"><a href="/media/belarus/hrambl/bulovishki/bulovishki2.jpg" target="_blank" rel="noopener"><img src="/media/belarus/hrambl/bulovishki/bulovishki2.jpg" alt="Фото храма" loading="lazy" /></a></figure><figure class="ikon-card"><a href="/media/belarus/hrambl/bulovishki/bulovishki3.jpg" target="_blank" rel="noopener"><img src="/media/belarus/hrambl/bulovishki/bulovishki3.jpg" alt="Фото храма" loading="lazy" /></a></figure>
 </div>

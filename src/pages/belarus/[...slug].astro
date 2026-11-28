@@ -12,6 +12,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const isChurchDetail = entry.data.subsection === 'hramy' && entry.id !== 'belarus/hramy';
 ---
 
 <BaseLayout title={entry.data.title} description={entry.data.description}>
@@ -19,9 +20,23 @@ const { Content } = await render(entry);
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a href="/">Главная</a> <span>/</span>
       <a href="/belarus/">Беларусь</a> <span>/</span>
+      {isChurchDetail && (
+        <>
+          <a href="/belarus/hramy/">Храмы Беларуси</a> <span>/</span>
+        </>
+      )}
       <span>{entry.data.title}</span>
     </nav>
     <h1>{entry.data.title}</h1>
+    {entry.data.oblast && <p class="meta-badge">{entry.data.oblast}</p>}
     <Content />
+
+    <p class="back-link">
+      {isChurchDetail ? (
+        <a href="/belarus/hramy/">← К фотокаталогу храмов Беларуси</a>
+      ) : (
+        <a href="/belarus/">← Вернуться в раздел «Беларусь»</a>
+      )}
+    </p>
   </article>
 </BaseLayout>

@@ -6,15 +6,28 @@ const indexEntry = await getEntry('pages', 'sovremennost');
 const { Content } = indexEntry ? await render(indexEntry) : { Content: null };
 
 const regions = [
-  { label: 'Беларусь', href: '/sovremennost/belarus/' },
-  { label: 'Борисов', href: '/sovremennost/borisov/' },
-  { label: 'Бобруйск', href: '/sovremennost/bobrujsk/' },
-  { label: 'Минск', href: '/sovremennost/minsk/' },
-  { label: 'Полоцк', href: '/sovremennost/polock/' },
+  { key: 'borisov', label: 'Борисов', href: '/sovremennost/borisov/' },
+  { key: 'belarus', label: 'Беларусь', href: '/sovremennost/belarus/' },
+  { key: 'minsk', label: 'Минск', href: '/sovremennost/minsk/' },
+  { key: 'bobrujsk', label: 'Бобруйск', href: '/sovremennost/bobrujsk/' },
+  { key: 'polock', label: 'Полоцк', href: '/sovremennost/polock/' },
+  { key: 'internacional', label: 'Международные связи', href: '/sovremennost/internacional/' },
 ];
 
-const subPages = (await getCollection('pages', ({ id, data }) => data.section === 'sovremennost' && id !== 'sovremennost' && !data.draft))
-  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const articles = (
+  await getCollection(
+    'pages',
+    ({ id, data }) =>
+      data.section === 'sovremennost' &&
+      id.split('/').length > 2 &&
+      !data.draft,
+  )
+).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+
+const grouped = regions.map((reg) => ({
+  ...reg,
+  items: articles.filter((item) => item.data.subsection === reg.key),
+}));
 ---
 
 <BaseLayout title="Современность">
@@ -30,19 +43,24 @@ const subPages = (await getCollection('pages', ({ id, data }) => data.section ==
 
     {Content && <Content />}
 
-    <h2>Все материалы раздела ({subPages.length})</h2>
-    <div class="section-grid">
-      {
-        subPages.map((item) => {
-          const slug = item.id.replace(/^sovremennost\//, '').replace(/\/index$/, '');
-          return (
-            <a href={`/sovremennost/${slug}/`} class="section-tile">
-              <span class="section-tile-title">{item.data.title}</span>
-              {item.data.subsection && <span class="section-tile-meta">{item.data.subsection}</span>}
-            </a>
-          );
-        })
-      }
-    </div>
+    {
+      grouped.map((group) => (
+        <section class="oblast-group">
+          <h2>
+            <a href={group.href}>{group.label} ({group.items.length})</a>
+          </h2>
+          <ul class="event-list">
+            {group.items.map((item) => {
+              const slug = item.id.replace(/^sovremennost\//, '').replace(/\/index$/, '');
+              return (
+                <li>
+                  <a href={`/sovremennost/${slug}/`}>{item.data.title}</a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))
+    }
   </article>
 </BaseLayout>

@@ -3,7 +3,10 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('pages', ({ id, data }) => data.section === 'sovremennost' && id !== 'sovremennost' && !data.draft);
+  const entries = await getCollection(
+    'pages',
+    ({ id, data }) => data.section === 'sovremennost' && id !== 'sovremennost' && !data.draft,
+  );
   return entries.map((entry) => {
     const slug = entry.id.replace(/^sovremennost\//, '').replace(/\/index$/, '');
     return {
@@ -13,8 +16,33 @@ export async function getStaticPaths() {
   });
 }
 
+const regionLabels: Record<string, string> = {
+  belarus: 'Беларусь',
+  borisov: 'Борисов',
+  bobrujsk: 'Бобруйск',
+  minsk: 'Минск',
+  polock: 'Полоцк',
+  internacional: 'Международные связи',
+};
+
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const isRegionIndex = entry.id.split('/').length === 2;
+const regionKey = entry.data.subsection ?? '';
+const regionLabel = regionLabels[regionKey] ?? regionKey;
+
+const regionArticles = isRegionIndex
+  ? (
+      await getCollection(
+        'pages',
+        ({ id, data }) =>
+          data.section === 'sovremennost' &&
+          data.subsection === regionKey &&
+          id.split('/').length > 2 &&
+          !data.draft,
+      )
+    ).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
+  : [];
 ---
 
 <BaseLayout title={entry.data.title} description={entry.data.description}>
@@ -22,9 +50,43 @@ const { Content } = await render(entry);
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a href="/">Главная</a> <span>/</span>
       <a href="/sovremennost/">Современность</a> <span>/</span>
+      {!isRegionIndex && regionKey && (
+        <>
+          <a href={`/sovremennost/${regionKey}/`}>{regionLabel}</a> <span>/</span>
+        </>
+      )}
       <span>{entry.data.title}</span>
     </nav>
     <h1>{entry.data.title}</h1>
-    <Content />
+
+    {isRegionIndex ? (
+      <>
+        {regionArticles.length > 0 && (
+          <div class="section-grid">
+            {regionArticles.map((item) => {
+              const slug = item.id.replace(/^sovremennost\//, '');
+              return (
+                <a href={`/sovremennost/${slug}/`} class="section-tile">
+                  <span class="section-tile-title">{item.data.title}</span>
+                </a>
+              );
+            })}
+          </div>
+        )}
+        <div class="region-digest">
+          <Content />
+        </div>
+      </>
+    ) : (
+      <Content />
+    )}
+
+    <p class="back-link">
+      {!isRegionIndex && regionKey ? (
+        <a href={`/sovremennost/${regionKey}/`}>← Все материалы: {regionLabel}</a>
+      ) : (
+        <a href="/sovremennost/">← Вернуться в раздел «Современность»</a>
+      )}
+    </p>
   </article>
 </BaseLayout>

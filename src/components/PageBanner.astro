@@ -1,0 +1,44 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  image?: string;
+  breadcrumbs?: Crumb[];
+}
+
+const {
+  title,
+  subtitle,
+  image = '/media/belarus/hrambl/borisov1/kupol.jpg',
+  breadcrumbs = [],
+} = Astro.props;
+---
+
+<section class="page-banner" style={`--banner-image: url('${image}')`}>
+  <div class="page-banner-overlay"></div>
+  <div class="container page-banner-inner">
+    <h1 class="page-banner-title">{title}</h1>
+    {subtitle && <p class="page-banner-subtitle">{subtitle}</p>}
+  </div>
+</section>
+
+{
+  breadcrumbs.length > 0 && (
+    <div class="container">
+      <nav class="breadcrumbs page-banner-crumbs" aria-label="Хлебные крошки">
+        <a href="/">Главная</a>
+        {breadcrumbs.map((crumb) => (
+          <>
+            <span>/</span>
+            {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span>{crumb.label}</span>}
+          </>
+        ))}
+      </nav>
+    </div>
+  )
+}

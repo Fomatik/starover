@@ -16,6 +16,8 @@ const pages = defineCollection({
       'ssylki',
     ]),
     subsection: z.string().optional(),
+    oblast: z.string().optional(),
+    eventDate: z.string().optional(),
     navTitle: z.string().optional(),
     order: z.number().int().optional(),
     heroImage: z.string().optional(),

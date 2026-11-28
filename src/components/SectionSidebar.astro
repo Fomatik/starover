@@ -1,0 +1,112 @@
+---
+import { SITE_CONFIG } from '../config/site';
+
+interface SidebarLink {
+  title: string;
+  href: string;
+  meta?: string;
+}
+
+interface Props {
+  recentLinks?: SidebarLink[];
+}
+
+const { recentLinks = [] } = Astro.props;
+
+const monthMeta = [
+  { num: 1, name: 'Январь', slug: 'janv' },
+  { num: 2, name: 'Февраль', slug: 'fev' },
+  { num: 3, name: 'Март', slug: 'mart' },
+  { num: 4, name: 'Апрель', slug: 'apr' },
+  { num: 5, name: 'Май', slug: 'maj' },
+  { num: 6, name: 'Июнь', slug: 'ijun' },
+  { num: 7, name: 'Июль', slug: 'ijul' },
+  { num: 8, name: 'Август', slug: 'aug' },
+  { num: 9, name: 'Сентябрь', slug: 'sent' },
+  { num: 10, name: 'Октябрь', slug: 'okt' },
+  { num: 11, name: 'Ноябрь', slug: 'noj' },
+  { num: 12, name: 'Декабрь', slug: 'dek' },
+];
+---
+
+<aside class="section-sidebar" aria-label="Полезные разделы и календарь">
+  <section class="surface-card sidebar-widget">
+    <div class="widget-ornament" aria-hidden="true">❦</div>
+    <h2 class="widget-title">Месяцеслов</h2>
+    <p class="widget-sub">православный календарь</p>
+    <p class="widget-calendar-today" id="sidebar-today-text">
+      Откройте старообрядческий календарь с указанием праздников, постов и дней памяти святых.
+    </p>
+    <div class="widget-month-links">
+      <a href="/kalendar/" class="btn-outline btn-sm" id="sidebar-calendar-link">Открыть календарь</a>
+    </div>
+  </section>
+
+  <section class="surface-card sidebar-widget">
+    <div class="widget-ornament" aria-hidden="true">❦</div>
+    <h2 class="widget-title">Медиатека</h2>
+    <p class="widget-sub">смотрим, слушаем, читаем</p>
+    <ul class="sidebar-link-list">
+      <li><a href="/video/">Видео и документальные фильмы</a></li>
+      <li><a href="/media/audio/">Аудио и праздничные песнопения</a></li>
+      <li><a href="/ikony/">Иконопись, литьё и ремёсла</a></li>
+      <li><a href="/vesti/">Архив газеты «Вестник» (PDF/DjVu)</a></li>
+    </ul>
+  </section>
+
+  {
+    recentLinks.length > 0 && (
+      <section class="surface-card sidebar-widget">
+        <div class="widget-ornament" aria-hidden="true">❦</div>
+        <h2 class="widget-title">Читайте также</h2>
+        <p class="widget-sub">избранные материалы</p>
+        <ul class="sidebar-recent-list">
+          {recentLinks.map((item) => (
+            <li>
+              <a href={item.href}>{item.title}</a>
+              {item.meta && <span class="sidebar-recent-meta">{item.meta}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="surface-card sidebar-widget">
+    <h2 class="widget-title">Контакты общины</h2>
+    <ul class="home-contact-list">
+      {
+        SITE_CONFIG.contacts.phones.map((phone) => (
+          <li>
+            <span>{phone.label}:</span>{' '}
+            <a href={phone.href}>{phone.value}</a>
+          </li>
+        ))
+      }
+      <li>
+        <span>E-mail:</span>{' '}
+        <a href={`mailto:${SITE_CONFIG.contacts.email}`}>{SITE_CONFIG.contacts.email}</a>
+      </li>
+    </ul>
+  </section>
+</aside>
+
+<script is:inline define:vars={{ monthMeta }}>
+  (function () {
+    var now = new Date();
+    var mNum = now.getMonth() + 1;
+    var found = monthMeta.find(function (m) { return m.num === mNum; });
+    var todayEl = document.getElementById('sidebar-today-text');
+    var linkEl = document.getElementById('sidebar-calendar-link');
+    if (found && todayEl && linkEl) {
+      var dateStr = now.toLocaleDateString('ru-RU', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      });
+      todayEl.textContent = 'Сегодня: ' + dateStr + ' (' + found.name + ').';
+      linkEl.setAttribute('href', '/kalendar/' + found.slug + '/');
+      linkEl.textContent = 'Месяцеслов на ' + found.name.toLowerCase();
+    }
+  })();
+</script>

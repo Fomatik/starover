@@ -14,51 +14,109 @@
  *   Slavjanic, StaroUspenskaya): Ponomar Unicode / Monomakh Unicode (.woff2)
  */
 
-/* --- СЛОТ 1: Основной книжный шрифт (Regular / Bold / Italic) ---
+/* --- СЛОТ 1: Основной книжный шрифт PT Serif (Cyrillic + Latin, Regular / Bold / Italic) --- */
 @font-face {
   font-family: 'Starover Serif';
-  src: url('/fonts/pt-serif-regular.woff2') format('woff2');
+  src: url('/fonts/pt-serif-cyrillic-400.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 @font-face {
   font-family: 'Starover Serif';
-  src: url('/fonts/pt-serif-bold.woff2') format('woff2');
+  src: url('/fonts/pt-serif-latin-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Starover Serif';
+  src: url('/fonts/pt-serif-cyrillic-700.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 @font-face {
   font-family: 'Starover Serif';
-  src: url('/fonts/pt-serif-italic.woff2') format('woff2');
+  src: url('/fonts/pt-serif-latin-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Starover Serif';
+  src: url('/fonts/pt-serif-cyrillic-400-italic.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
-*/
 
-/* --- СЛОТ 2: Интерфейсный гротеск (для меню и темы modern-strict) ---
+@font-face {
+  font-family: 'Starover Serif';
+  src: url('/fonts/pt-serif-latin-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* --- СЛОТ 2: Интерфейсный гротеск Inter (для меню, UI и темы modern-strict) --- */
 @font-face {
   font-family: 'Starover Sans';
-  src: url('/fonts/inter-regular.woff2') format('woff2');
+  src: url('/fonts/inter-cyrillic-400.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 @font-face {
   font-family: 'Starover Sans';
-  src: url('/fonts/inter-semibold.woff2') format('woff2');
+  src: url('/fonts/inter-latin-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Starover Sans';
+  src: url('/fonts/inter-cyrillic-600.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
-*/
 
-/* --- СЛОТ 3: Церковнославянский Unicode (Ponomar / Monomakh) ---
+@font-face {
+  font-family: 'Starover Sans';
+  src: url('/fonts/inter-latin-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* --- СЛОТ 3: Церковнославянский Unicode (Ponomar Unicode, SIL OFL 1.1) --- */
 @font-face {
   font-family: 'Church Slavonic';
   src: url('/fonts/ponomar-unicode.woff2') format('woff2');
@@ -66,24 +124,15 @@
   font-style: normal;
   font-display: swap;
 }
-*/
 
-/* --- СЛОТ 4: Исторические декоративные шрифты владельца (опционально) ---
-   Конвертируйте .ttf -> .woff2 (например, через woff2_compress) и положите в public/fonts/:
-   - tushka.woff2              (ранее: Tushka)
-   - hirmos-caps.woff2         (ранее: Hirmos Caps ieUcs)
-   - grebnev.woff2             (ранее: Grebnev UCS)
-   - slavjanic.woff2           (ранее: Slavjanic)
-   - starouspenskaya-caps.woff2 (ранее: StaroUspenskaya Caps Ucs)
-
+/* --- СЛОТ 4: Поморская вязь / декоративный заголовочный шрифт (Pomorsky Unicode, SIL OFL 1.1) --- */
 @font-face {
-  font-family: 'Starover Display';
-  src: url('/fonts/starouspenskaya-caps.woff2') format('woff2');
+  font-family: 'Pomorsky Display';
+  src: url('/fonts/pomorsky-unicode.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
-*/
 
 /* --- СЛОТ 5: Шрифты темы Bethel (Latin subset, SIL OFL 1.1; для кириллицы используется fallback) --- */
 @font-face {

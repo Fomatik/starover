@@ -5,8 +5,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const indexEntry = await getEntry('pages', 'istorija');
 const { Content } = indexEntry ? await render(indexEntry) : { Content: null };
 
-const subPages = (await getCollection('pages', ({ id, data }) => data.section === 'istorija' && id !== 'istorija' && !data.draft))
-  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const subPages = (
+  await getCollection('pages', ({ id, data }) => data.section === 'istorija' && id !== 'istorija' && !data.draft)
+).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+
+const essayIds = new Set(['istorija/sjo', 'istorija/sv', 'istorija/osv', 'istorija/foto']);
+const archiveIds = new Set(['istorija/1-1', 'istorija/1-2']);
+
+const essays = subPages.filter((p) => essayIds.has(p.id));
+const archives = subPages.filter((p) => archiveIds.has(p.id));
+const mentors = subPages.filter((p) => !essayIds.has(p.id) && !archiveIds.has(p.id));
 ---
 
 <BaseLayout title="История">
@@ -17,10 +25,38 @@ const subPages = (await getCollection('pages', ({ id, data }) => data.section ==
     <h1>{indexEntry?.data.title ?? 'История Борисовской старообрядческой общины'}</h1>
     {Content && <Content />}
 
-    <h2>Материалы раздела</h2>
+    <h2>Духовные наставники и клирошане</h2>
     <div class="section-grid">
       {
-        subPages.map((item) => {
+        mentors.map((item) => {
+          const slug = item.id.replace(/^istorija\//, '');
+          return (
+            <a href={`/istorija/${slug}/`} class="section-tile">
+              <span class="section-tile-title">{item.data.title}</span>
+            </a>
+          );
+        })
+      }
+    </div>
+
+    <h2>Очерки и памятные события</h2>
+    <div class="section-grid">
+      {
+        essays.map((item) => {
+          const slug = item.id.replace(/^istorija\//, '');
+          return (
+            <a href={`/istorija/${slug}/`} class="section-tile">
+              <span class="section-tile-title">{item.data.title}</span>
+            </a>
+          );
+        })
+      }
+    </div>
+
+    <h2>Архивные документы и автобиографии</h2>
+    <div class="section-grid">
+      {
+        archives.map((item) => {
           const slug = item.id.replace(/^istorija\//, '');
           return (
             <a href={`/istorija/${slug}/`} class="section-tile">

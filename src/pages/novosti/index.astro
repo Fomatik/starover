@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import SectionSidebar from '../../components/SectionSidebar.astro';
+import { getAllNews } from '../../utils/content';
+
+const newsItems = await getAllNews();
+
+const categories = [
+  { key: 'all', label: 'Все новости', count: newsItems.length },
+  { key: 'borisov', label: 'Борисов', count: newsItems.filter((i) => i.categoryKey === 'borisov').length },
+  { key: 'belarus', label: 'Беларусь', count: newsItems.filter((i) => i.categoryKey === 'belarus').length },
+  { key: 'minsk', label: 'Минск', count: newsItems.filter((i) => i.categoryKey === 'minsk').length },
+  { key: 'bobrujsk', label: 'Бобруйск', count: newsItems.filter((i) => i.categoryKey === 'bobrujsk').length },
+  { key: 'polock', label: 'Полоцк', count: newsItems.filter((i) => i.categoryKey === 'polock').length },
+  { key: 'internacional', label: 'Международные связи', count: newsItems.filter((i) => i.categoryKey === 'internacional').length },
+  { key: 'vesti', label: 'Газета «Вестник»', count: newsItems.filter((i) => i.categoryKey === 'vesti').length },
+].filter((c) => c.count > 0);
+
+const sidebarLinks = newsItems.slice(0, 5).map((item) => ({
+  title: item.title,
+  href: item.href,
+  meta: item.categoryLabel,
+}));
+---
+
+<BaseLayout
+  title="Новости"
+  description="События Борисовской общины, Древлеправославной Поморской Церкви в Беларуси и международные связи"
+  fullBleed={true}
+>
+  <PageBanner
+    title="Новости"
+    subtitle="жизнь старообрядческих общин Борисова, Беларуси и зарубежья"
+    breadcrumbs={[{ label: 'Новости' }]}
+  />
+
+  <div class="container content-with-sidebar">
+    <div class="feed-column">
+      <div class="filter-bar" role="group" aria-label="Фильтр новостей по регионам">
+        {
+          categories.map((cat, idx) => (
+            <button
+              type="button"
+              class={idx === 0 ? 'filter-pill is-active' : 'filter-pill'}
+              data-filter-btn={cat.key}
+            >
+              {cat.label} <span class="filter-count">{cat.count}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="feed-list" id="news-feed-list">
+        {
+          newsItems.map((item) => (
+            <article class="surface-card feed-card" data-category={item.categoryKey}>
+              <a href={item.href} class="feed-card-thumb">
+                <img src={item.image} alt={item.title} loading="lazy" />
+              </a>
+              <div class="feed-card-body">
+                <div class="feed-card-meta">
+                  <span class="meta-badge">{item.categoryLabel}</span>
+                  {item.meta !== item.categoryLabel && (
+                    <span class="feed-date">{item.meta}</span>
+                  )}
+                </div>
+                <h2 class="feed-card-title">
+                  <a href={item.href}>{item.title}</a>
+                </h2>
+                {item.excerpt && <p class="feed-card-excerpt">{item.excerpt}</p>}
+                <a href={item.href} class="btn-outline btn-sm">Читать далее</a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="archive-note">
+        Также доступен прежний региональный каталог событий: <a href="/sovremennost/">Современность по регионам →</a>
+      </p>
+    </div>
+
+    <SectionSidebar recentLinks={sidebarLinks} />
+  </div>
+
+  <script is:inline>
+    (function () {
+      var buttons = document.querySelectorAll('[data-filter-btn]');
+      var cards = document.querySelectorAll('#news-feed-list [data-category]');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-filter-btn');
+          buttons.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          cards.forEach(function (card) {
+            var show = key === 'all' || card.getAttribute('data-category') === key;
+            card.style.display = show ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

@@ -5,8 +5,30 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const indexEntry = await getEntry('pages', 'belarus');
 const { Content } = indexEntry ? await render(indexEntry) : { Content: null };
 
-const subPages = (await getCollection('pages', ({ id, data }) => data.section === 'belarus' && id !== 'belarus' && !data.draft))
-  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99) || a.data.title.localeCompare(b.data.title, 'ru'));
+const subPages = (
+  await getCollection('pages', ({ id, data }) => data.section === 'belarus' && id !== 'belarus' && !data.draft)
+).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99) || a.data.title.localeCompare(b.data.title, 'ru'));
+
+const essays = subPages.filter((p) => p.data.subsection === 'istorija');
+const dates = subPages.filter((p) => p.data.subsection === 'daty');
+const hramCatalog = subPages.find((p) => p.id === 'belarus/hramy');
+const churches = subPages
+  .filter((p) => p.data.subsection === 'hramy' && p.id !== 'belarus/hramy')
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'ru'));
+
+const oblastOrder = [
+  'Витебская область',
+  'Могилёвская область',
+  'Минская область',
+  'Гродненская область',
+];
+
+const churchesByOblast = oblastOrder
+  .map((ob) => ({
+    oblast: ob,
+    items: churches.filter((c) => c.data.oblast === ob),
+  }))
+  .filter((g) => g.items.length > 0);
 ---
 
 <BaseLayout title="Беларусь">
@@ -17,19 +39,59 @@ const subPages = (await getCollection('pages', ({ id, data }) => data.section ==
     <h1>{indexEntry?.data.title ?? 'Старообрядчество в Беларуси'}</h1>
     {Content && <Content />}
 
-    <h2>Страницы и храмы раздела «Беларусь»</h2>
+    <h2>Исторические очерки и исследования</h2>
     <div class="section-grid">
       {
-        subPages.map((item) => {
+        essays.map((item) => {
           const slug = item.id.replace(/^belarus\//, '');
           return (
             <a href={`/belarus/${slug}/`} class="section-tile">
               <span class="section-tile-title">{item.data.title}</span>
-              {item.data.subsection && <span class="section-tile-meta">{item.data.subsection}</span>}
             </a>
           );
         })
       }
     </div>
+
+    <h2>Памятные даты и духовные наставники</h2>
+    <div class="section-grid">
+      {
+        dates.map((item) => {
+          const slug = item.id.replace(/^belarus\//, '');
+          return (
+            <a href={`/belarus/${slug}/`} class="section-tile">
+              <span class="section-tile-title">{item.data.title}</span>
+            </a>
+          );
+        })
+      }
+    </div>
+
+    <h2>Старообрядческие храмы Беларуси ({churches.length})</h2>
+    {
+      hramCatalog && (
+        <p>
+          <a href="/belarus/hramy/"><strong>Открыть фотокаталог всех храмов по областям →</strong></a>
+        </p>
+      )
+    }
+
+    {
+      churchesByOblast.map((group) => (
+        <section class="oblast-group">
+          <h3>{group.oblast} ({group.items.length})</h3>
+          <div class="section-grid">
+            {group.items.map((item) => {
+              const slug = item.id.replace(/^belarus\//, '');
+              return (
+                <a href={`/belarus/${slug}/`} class="section-tile">
+                  <span class="section-tile-title">{item.data.title}</span>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      ))
+    }
   </article>
 </BaseLayout>

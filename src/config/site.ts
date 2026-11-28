@@ -1,29 +1,25 @@
-export type ThemeId = 'classic' | 'modern-strict' | 'editorial' | 'bethel';
+export interface NavSubItem {
+  label: string;
+  href: string;
+}
 
 export interface NavItem {
   label: string;
   href: string;
+  matchPrefixes?: string[];
+  children?: NavSubItem[];
 }
 
 export const SITE_CONFIG = {
   title: 'Староверы Борисовщины',
   subtitle: 'Древлеправославная Поморская Церковь · Борисовская Покровская старообрядческая община',
   description:
-    'Официальный сайт Борисовской Покровской старообрядческой общины Древлеправославной Поморской Церкви: история староверия в Беларуси, месяцеслов, иконопись, современная жизнь общины.',
+    'Официальный сайт Борисовской Покровской старообрядческой общины Древлеправославной Поморской Церкви: новости, статьи, история староверия в Беларуси, месяцеслов, иконопись и медиатека.',
   url: 'https://starover-pomorec.by',
   locale: 'ru-RU',
 
-  /** Тема оформления по умолчанию: 'classic' | 'modern-strict' | 'editorial' | 'bethel' */
-  defaultTheme: 'classic' as ThemeId,
-  /** Показывать переключатель тем в шапке для сравнения макетов */
-  enableThemeSwitcher: true,
-
-  themes: [
-    { id: 'classic' as ThemeId, label: 'Классический канон' },
-    { id: 'modern-strict' as ThemeId, label: 'Строгий современный' },
-    { id: 'editorial' as ThemeId, label: 'Журнально-исторический' },
-    { id: 'bethel' as ThemeId, label: 'Bethel (тест)' },
-  ],
+  /** Единственная активная тема оформления: «Классический канон» */
+  defaultTheme: 'classic' as const,
 
   header: {
     image: '/images/header.jpg',
@@ -35,15 +31,44 @@ export const SITE_CONFIG = {
 
   nav: [
     { label: 'Главная', href: '/' },
-    { label: 'История', href: '/istorija/' },
-    { label: 'Беларусь', href: '/belarus/' },
-    { label: 'Современность', href: '/sovremennost/' },
-    { label: 'Иконопись', href: '/ikony/' },
-    { label: 'Месяцеслов', href: '/kalendar/' },
-    { label: 'Вести', href: '/vesti/' },
-    { label: 'Усопшие', href: '/usopshie/' },
-    { label: 'Видео', href: '/video/' },
-    { label: 'Контакты', href: '/kontakty/' },
+    {
+      label: 'Об общине',
+      href: '/ob-obshine/',
+      matchPrefixes: ['/ob-obshine/'],
+    },
+    {
+      label: 'Новости',
+      href: '/novosti/',
+      matchPrefixes: ['/novosti/', '/sovremennost/'],
+    },
+    {
+      label: 'Статьи',
+      href: '/statji/',
+      matchPrefixes: ['/statji/', '/istorija/', '/belarus/', '/usopshie/', '/prazdniki/'],
+    },
+    {
+      label: 'Медиа',
+      href: '/media/',
+      matchPrefixes: ['/media/', '/video/', '/ikony/', '/vesti/', '/ssylki/'],
+      children: [
+        { label: 'Все медиаматериалы', href: '/media/' },
+        { label: 'Видео и фильмы', href: '/video/' },
+        { label: 'Аудио и песнопения', href: '/media/audio/' },
+        { label: 'Иконопись и ремёсла', href: '/ikony/' },
+        { label: 'Газета «Вестник»', href: '/vesti/' },
+        { label: 'Полезные ссылки', href: '/ssylki/' },
+      ],
+    },
+    {
+      label: 'Календарь',
+      href: '/kalendar/',
+      matchPrefixes: ['/kalendar/'],
+    },
+    {
+      label: 'Контакты',
+      href: '/kontakty/',
+      matchPrefixes: ['/kontakty/'],
+    },
   ] satisfies NavItem[],
 
   contacts: {

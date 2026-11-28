@@ -1,26 +1,16 @@
 ---
-title: "Lastovihi"
+title: "Храм в д. Ластовичи (Глубокский р-н)"
 section: "belarus"
 subsection: "hramy"
 order: 20
 churchSlavonic: false
 legacyUrls:
   - "/Belarus/Hrambl/lastovihi.html"
+oblast: "Витебская область"
 ---
 
-<div>
-
-<p>
-<span>Ластовичи,</span></p>
-<p>
-<span> Глубокский 
-		р-н. </span></p>
-<p>
-<img alt="" loading="lazy" src="/media/belarus/hrambl/lastovihi/lastovihi.jpg"/><img alt="" loading="lazy" src="/media/belarus/hrambl/lastovihi/lastovihi1.jpg"/></p>
-
-<p><span>
-вернуться</span><br/>
-<a href="/belarus/hramy/#begin">
-<img alt="" loading="lazy" src="/media/sovremen/image/s1_2.gif"/></a></p>
-
+<p>Ластовичи,</p>
+<p>Глубокский р-н.</p>
+<div class="ikon-gallery">
+<figure class="ikon-card"><a href="/media/belarus/hrambl/lastovihi/lastovihi.jpg" target="_blank" rel="noopener"><img src="/media/belarus/hrambl/lastovihi/lastovihi.jpg" alt="Фото храма" loading="lazy" /></a></figure><figure class="ikon-card"><a href="/media/belarus/hrambl/lastovihi/lastovihi1.jpg" target="_blank" rel="noopener"><img src="/media/belarus/hrambl/lastovihi/lastovihi1.jpg" alt="Фото храма" loading="lazy" /></a></figure>
 </div>

@@ -1,35 +1,15 @@
 ---
-title: "Деревня Воронка,Шарковщинский р-н."
+title: "Храм в д. Воронка (Шарковщинский р-н)"
 section: "belarus"
 subsection: "hramy"
 order: 20
 churchSlavonic: false
 legacyUrls:
   - "/Belarus/Hrambl/voronkal.html"
+oblast: "Витебская область"
 ---
 
-<div>
-<table>
-<tr>
-<td>
-<h2>
-
-<span>Деревня 
-	Воронка</span><span>, 
-	</span><span>Шарковщинский р-н.</span></h2>
-<p>
-<img alt="" loading="lazy" src="/media/belarus/hrambl/voronka/voronka.jpg"/></p>
-<blockquote>
-<h2>
-<img alt="" loading="lazy" src="/media/belarus/hrambl/voronka/voronka1.jpg"/></h2>
-</blockquote>
-<h2>
-	 </h2>
-<h2>
-<span>вернуться</span><br/>
-<a href="/belarus/hramy/#begin">
-<img alt="" loading="lazy" src="/media/sovremen/image/s1_2.gif"/></a></h2>
-</td>
-</tr>
-</table>
+<p>Деревня Воронка , Шарковщинский р-н.</p>
+<div class="ikon-gallery">
+<figure class="ikon-card"><a href="/media/belarus/hrambl/voronka/voronka.jpg" target="_blank" rel="noopener"><img src="/media/belarus/hrambl/voronka/voronka.jpg" alt="Фото храма" loading="lazy" /></a></figure><figure class="ikon-card"><a href="/media/belarus/hrambl/voronka/voronka1.jpg" target="_blank" rel="noopener"><img src="/media/belarus/hrambl/voronka/voronka1.jpg" alt="Фото храма" loading="lazy" /></a></figure>
 </div>

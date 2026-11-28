@@ -12,6 +12,8 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const allVideos = (await getCollection('video', ({ data }) => !data.draft))
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 const videoUrl = entry.data.videoUrl ?? '';
 const isYouTube = videoUrl.includes('youtube.com/embed/');
 ---
@@ -24,6 +26,16 @@ const isYouTube = videoUrl.includes('youtube.com/embed/');
       <span>{entry.data.title}</span>
     </nav>
     <h1>{entry.data.title}</h1>
+
+    <div class="month-nav" aria-label="Фильмы раздела">
+      {
+        allVideos.map((v) => (
+          <a href={`/video/${v.id}/`} class="month-pill" aria-current={v.id === entry.id ? 'page' : undefined}>
+            {v.data.title.replace(/^Документальный (?:фильм|сюжет)\s*/i, '')}
+          </a>
+        ))
+      }
+    </div>
 
     {
       videoUrl && (
@@ -53,5 +65,9 @@ const isYouTube = videoUrl.includes('youtube.com/embed/');
     }
 
     <Content />
+
+    <p class="back-link">
+      <a href="/video/">← Ко всем видеоматериалам</a>
+    </p>
   </article>
 </BaseLayout>

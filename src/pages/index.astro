@@ -1,51 +1,246 @@
 ---
-import { getEntry, render } from 'astro:content';
+import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_CONFIG } from '../config/site';
+import { getAllNews, getAllArticles } from '../utils/content';
 
-const entry = await getEntry('pages', 'glavnaya');
-const { Content } = entry ? await render(entry) : { Content: null };
+const [homeEntry, allNews, allArticles] = await Promise.all([
+  getEntry('pages', 'glavnaya'),
+  getAllNews(),
+  getAllArticles(),
+]);
 
-const quickSections = [
-  { title: 'История общины', href: '/istorija/', desc: 'Духовные наставники, исторические очерки и архивные фото' },
-  { title: 'Староверие в Беларуси', href: '/belarus/', desc: 'Храмы, памятные даты и история общин Беларуси' },
-  { title: 'Современность', href: '/sovremennost/', desc: 'Борисов, Бобруйск, Минск, Полоцк и международные связи' },
-  { title: 'Иконопись и ремёсла', href: '/ikony/', desc: 'Иконопись, медное литьё, резьба по дереву, вышивка, лубок' },
-  { title: 'Месяцеслов', href: '/kalendar/', desc: 'Старообрядческий календарь на 12 месяцев' },
-  { title: 'Вести', href: '/vesti/', desc: 'Выпуски газеты «Вестник» (PDF / DjVu) и объявления' },
-  { title: 'Вечная память усопшим', href: '/usopshie/', desc: 'Памятные страницы о наставниках и прихожанах' },
-  { title: 'Праздничные выпуски', href: '/prazdniki/', desc: 'Пасха, Рожество, Покров, Благовещение и другие праздники' },
-  { title: 'Видео и фильмы', href: '/video/', desc: 'Документальное кино о старообрядцах Поморского согласия' },
-];
+const latestNews = allNews.slice(0, 6);
+
+// Подбираем 6 разноплановых статей из ключевых рубрик (история, храмы, усопшие, праздники)
+const featuredArticles = [
+  ...allArticles.filter((a) => a.categoryKey === 'istorija').slice(0, 2),
+  ...allArticles.filter((a) => a.categoryKey === 'belarus').slice(0, 1),
+  ...allArticles.filter((a) => a.categoryKey === 'hramy').slice(0, 1),
+  ...allArticles.filter((a) => a.categoryKey === 'usopshie').slice(0, 1),
+  ...allArticles.filter((a) => a.categoryKey === 'prazdniki').slice(0, 1),
+].slice(0, 6);
 ---
 
-<BaseLayout title="Главная">
-  <article class="surface-card prose">
-    <h1>{entry?.data.title ?? SITE_CONFIG.title}</h1>
+<BaseLayout title="Главная" fullBleed={true}>
+  <!-- 1. Первый экран (Hero-витрина) -->
+  <section class="hero-showcase" style="--hero-bg: url('/media/belarus/hrambl/borisov1/kupol.jpg')">
+    <div class="hero-showcase-overlay"></div>
+    <div class="container hero-showcase-inner">
+      <div class="hero-heading-block">
+        <h1>{SITE_CONFIG.title}</h1>
+        <p class="hero-tagline">
+          Древлеправославная Поморская Церковь · Борисовская Покровская старообрядческая община
+        </p>
+      </div>
 
-    {
-      entry?.data.audio?.src && (
-        <div class="media-player-box">
-          <strong>{entry.data.audio.title ?? 'Праздничное песнопение'}</strong>
-          <audio controls src={entry.data.audio.src} preload="none" />
+      <div class="hero-featured-box">
+        <a href="/prazdniki/pasha/" class="hero-featured-media" aria-label="Икона Воскресения Христова">
+          <img
+            src="/media/glavsicons/voskresenie.jpg"
+            alt="Икона Воскресения Христова"
+            loading="eager"
+          />
+        </a>
+        <div class="hero-featured-content">
+          <p class="hero-featured-kicker">Избранное · Праздничное слово</p>
+          <h2>Христос Воскресе! Светлое Христово Воскресение</h2>
+          <p class="hero-featured-excerpt">
+            Величайший праздник Светлого Христова Воскресения празднуется в честь молитвенного
+            прославления тридневно Воскресшаго Господа Бога и Спаса нашего Исуса Христа.
+          </p>
+          {
+            homeEntry?.data.audio?.src && (
+              <div class="hero-audio-box">
+                <span class="hero-audio-label">{homeEntry.data.audio.title ?? 'Праздничное песнопение'}:</span>
+                <audio controls src={homeEntry.data.audio.src} preload="none" />
+              </div>
+            )
+          }
+          <div class="hero-featured-actions">
+            <a href="/prazdniki/pasha/" class="btn-gold-outline">Читать полностью</a>
+            <a href="/ob-obshine/" class="btn-light-ghost">Об общине</a>
+          </div>
         </div>
-      )
-    }
+      </div>
+    </div>
+  </section>
 
-    {Content && <Content />}
-  </article>
+  <!-- 2. Три ключевых направления -->
+  <section class="pillars-section" aria-label="Ключевые направления сайта">
+    <div class="container">
+      <div class="pillars-band">
+        <a href="/statji/" class="pillar-card">
+          <span class="pillar-icon" aria-hidden="true">✠</span>
+          <h3>Просвещение</h3>
+          <p>История Борисовской общины, староверие на белорусских землях и каталог храмов.</p>
+        </a>
+        <a href="/novosti/" class="pillar-card">
+          <span class="pillar-icon" aria-hidden="true">❖</span>
+          <h3>Жизнь общин</h3>
+          <p>События общин Борисова, Минска, Бобруйска, Полоцка и международные соборы.</p>
+        </a>
+        <a href="/media/" class="pillar-card">
+          <span class="pillar-icon" aria-hidden="true">❦</span>
+          <h3>Духовное наследие</h3>
+          <p>Месяцеслов, иконопись и медное литьё, фильмы, песнопения и газета «Вестник».</p>
+        </a>
+      </div>
+    </div>
+  </section>
 
-  <section class="surface-card" style="margin-top: 1.5rem;">
-    <h2>Разделы сайта</h2>
-    <div class="section-grid">
-      {
-        quickSections.map((sec) => (
-          <a href={sec.href} class="section-tile">
-            <span class="section-tile-title">{sec.title}</span>
-            <span class="section-tile-meta">{sec.desc}</span>
-          </a>
-        ))
-      }
+  <!-- 3. Секция «Новости» -->
+  <section class="home-section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-ornament" aria-hidden="true">❦</span>
+        <h2>Новости</h2>
+        <p class="section-subheading">события и вести общин</p>
+      </div>
+
+      <div class="cards-3col">
+        {
+          latestNews.map((item) => (
+            <article class="card-tile">
+              <div class="card-tile-meta">
+                <span>{item.categoryLabel}</span>
+                {item.meta !== item.categoryLabel && <span>· {item.meta}</span>}
+              </div>
+              <a href={item.href} class="card-tile-thumb">
+                <img src={item.image} alt={item.title} loading="lazy" />
+              </a>
+              <h3 class="card-tile-title">
+                <a href={item.href}>{item.title}</a>
+              </h3>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="section-cta">
+        <a href="/novosti/" class="btn-outline">Все новости</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Баннер «Месяцеслов» -->
+  <section class="band-banner" style="--band-bg: url('/media/glavsicons/pokrov.jpg')">
+    <div class="band-banner-overlay"></div>
+    <div class="container band-banner-inner">
+      <span class="band-icon" aria-hidden="true">✠</span>
+      <p class="band-kicker">православный календарь</p>
+      <h2>Месяцеслов на 12 месяцев</h2>
+      <p class="band-desc">
+        Праздничные и постные дни, память святых и уставные указания на каждый месяц года.
+      </p>
+      <div class="band-actions">
+        <a href="/kalendar/" class="btn-gold-solid">Открыть Месяцеслов</a>
+        <a href="/prazdniki/" class="btn-gold-outline">Праздничные выпуски</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Секция «Статьи» -->
+  <section class="home-section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-ornament" aria-hidden="true">❦</span>
+        <h2>Статьи</h2>
+        <p class="section-subheading">история, храмы и духовные наставники</p>
+      </div>
+
+      <div class="cards-3col">
+        {
+          featuredArticles.map((item) => (
+            <article class="card-tile">
+              <div class="card-tile-meta">
+                <span>{item.categoryLabel}</span>
+              </div>
+              <a href={item.href} class="card-tile-thumb">
+                <img src={item.image} alt={item.title} loading="lazy" />
+              </a>
+              <h3 class="card-tile-title">
+                <a href={item.href}>{item.title}</a>
+              </h3>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="section-cta">
+        <a href="/statji/" class="btn-outline">Все статьи</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Баннер «Медиа» -->
+  <section class="band-banner" style="--band-bg: url('/media/ikons/previev/si/bogorodica.jpg')">
+    <div class="band-banner-overlay"></div>
+    <div class="container band-banner-inner">
+      <p class="band-kicker">смотрим, слушаем, изучаем</p>
+      <h2>Медиа</h2>
+      <p class="band-desc">
+        Документальные фильмы о старообрядчестве, богослужебные песнопения, иконопись и ремёсла,
+        архив газеты «Вестник»
+      </p>
+      <div class="band-actions">
+        <a href="/media/" class="btn-gold-outline">Все видео, аудио, иконопись и «Вестник»</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Секция «Об общине» -->
+  <section class="home-section home-section--about">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-ornament" aria-hidden="true">❦</span>
+        <h2>Об общине</h2>
+        <p class="section-subheading">немного о нас</p>
+      </div>
+
+      <div class="about-summary">
+        <p>
+          Борисовская Покровская старообрядческая община Древлеправославной Поморской Церкви
+          бережно хранит древлее благочестие на белорусской земле. С 1989 года община совершает
+          богослужения в восстановленном Покровском храме — памятнике деревянного зодчества XVIII века.
+        </p>
+        <p>
+          На страницах нашего сайта собраны летопись общины и её духовных наставников, материалы о
+          старообрядческих храмах Беларуси, памятные страницы об усопших, месяцеслов, архив газеты
+          «Вестник» и документальные фильмы.
+        </p>
+        <div class="section-cta">
+          <a href="/ob-obshine/" class="btn-outline">Читать подробнее</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Полоса 4 медиа-карточек перед подвалом -->
+  <section class="footer-cards-band" aria-label="Разделы медиатеки">
+    <div class="container">
+      <div class="footer-cards-strip">
+        <a href="/video/" class="footer-mini-card">
+          <span class="footer-mini-icon" aria-hidden="true">▶</span>
+          <h3>Видео</h3>
+          <p>Документальные фильмы и телесюжеты</p>
+        </a>
+        <a href="/media/audio/" class="footer-mini-card">
+          <span class="footer-mini-icon" aria-hidden="true">♪</span>
+          <h3>Аудио</h3>
+          <p>Праздничные и духовные песнопения</p>
+        </a>
+        <a href="/ikony/" class="footer-mini-card">
+          <span class="footer-mini-icon" aria-hidden="true">✦</span>
+          <h3>Иконопись</h3>
+          <p>Иконы, медное литьё, резьба и лубок</p>
+        </a>
+        <a href="/vesti/" class="footer-mini-card">
+          <span class="footer-mini-icon" aria-hidden="true">☰</span>
+          <h3>«Вестник»</h3>
+          <p>Выпуски газеты ЦС ДПЦ в PDF и DjVu</p>
+        </a>
+      </div>
     </div>
   </section>
 </BaseLayout>

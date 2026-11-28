@@ -8,66 +8,18 @@ legacyUrls:
   - "/links.html"
 ---
 
-<table>
-<tr>
-<td colspan="2"></td>
-</tr>
-<tr>
-<td colspan="2">
-<table>
-<tr>
-<td><a href="/"></a></td>
-<td><a href="/istorija/"></a></td>
-<td><a href="/belarus/"></a></td>
-<td><a href="/sovremennost/"></a></td>
-<td><a href="/ikony/"></a></td>
-<td><a href="/kontakty/"></a></td>
-</tr>
-</table>
-</td>
-</tr>
-<tr>
-<td></td>
-<td></td>
-</tr>
+<p>Подборка профильных старообрядческих порталов, ресурсов общин, музеев и изданий Древлеправославной Поморской Церкви.</p>
 
-<tr>
-<td> </td>
-<td><h4>КАТАЛОГИ</h4>
-</td>
-</tr>
-<tr>
-<td>
-       </td>
-<td>
-
-</td>
-</tr>
-
-<tr>
-<td colspan="2"> </td>
-</tr>
-<tr><td colspan="2">
-<table>
-<tr>
-<td><a href="/"></a></td>
-<td><a href="/istorija/"></a></td>
-<td><a href="/belarus/"></a></td>
-<td><a href="/sovremennost/"></a></td>
-<td><a href="/ikony/"></a></td>
-<td><a href="/kontakty/"></a></td>
-</tr>
-</table>
-</td></tr>
-<tr>
-<td colspan="2">
-<table>
-<tr>
-<td> </td>
-</tr>
-</table></td>
-</tr>
-</table>
->
-
-<p>Профильные старообрядческие ресурсы также собраны на странице <a href="/kontakty/">Контакты</a>.</p>
+<h2>Полезные старообрядческие ссылки</h2>
+<ul>
+<li><a href="http://www.starover-pomorec.lv/starover/news.php">Сайт староверческого общества имени И. Н. Заволоко</a></li>
+<li><a href="http://www.starover.lt">Сайт Древлеправославной Поморской Церкви Литвы</a></li>
+<li><a href="http://www.staroverec.lv/">сайт даугавпилсской (Новостроенской) старообрядческой общины</a></li>
+<li><a href="http://samstar.ucoz.ru/">Самарское староверие</a></li>
+<li><a href="http://www.pomorian.narod.ru/">Староверы в Рыбацком</a></li>
+<li><a href="http://www.belovodije.com/">Сайт старообрядческого культурно-просветительского общества Беловодье</a></li>
+<li><a href="http://www.starover.ee">Союз старообрядческих общин Эстонии.</a></li>
+<li><a href="http://starover.eu/ru/icing-painting/">Музей старообрядчества</a></li>
+<li><a href="http://www.staroobrad.ru/">Информационный портал о жизни старообрядческих согласий</a></li>
+<li><a href="http://www.pomor-otvet.ru">Поморские ответы</a></li>
+</ul>

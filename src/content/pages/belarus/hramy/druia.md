@@ -1,26 +1,16 @@
 ---
-title: "Druia"
+title: "Храм в г. п. Друя (Браславский р-н)"
 section: "belarus"
 subsection: "hramy"
 order: 20
 churchSlavonic: false
 legacyUrls:
   - "/Belarus/Hrambl/druia.html"
+oblast: "Витебская область"
 ---
 
-<div>
-
-<p>
-<span>Город Друя,</span></p>
-<p>
-<span> Брасловский 
-		р-н.</span></p>
-<p>
-<img alt="" loading="lazy" src="/media/belarus/hrambl/druia/druia.jpg"/></p>
-
-<p><span>
-вернуться</span><br/>
-<a href="/belarus/hramy/#begin">
-<img alt="" loading="lazy" src="/media/sovremen/image/s1_2.gif"/></a></p>
-
+<p>Город Друя,</p>
+<p>Брасловский р-н.</p>
+<div class="ikon-gallery">
+<figure class="ikon-card"><a href="/media/belarus/hrambl/druia/druia.jpg" target="_blank" rel="noopener"><img src="/media/belarus/hrambl/druia/druia.jpg" alt="Фото храма" loading="lazy" /></a></figure>
 </div>
